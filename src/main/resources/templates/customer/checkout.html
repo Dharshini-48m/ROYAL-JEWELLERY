@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Royal Jewellery | Checkout</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background: #f5f2eb;
+            color: #222;
+        }
+
+        header {
+            background: #151515;
+            color: #d4af37;
+            text-align: center;
+            padding: 25px;
+            border-bottom: 3px solid #d4af37;
+        }
+
+        header h1 {
+            letter-spacing: 3px;
+        }
+
+        header p {
+            margin-top: 8px;
+            color: #eee0b0;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #a47b17;
+            margin-bottom: 25px;
+        }
+
+        .checkout-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #e3d4a6;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.06);
+        }
+
+        .checkout-card h3 {
+            color: #8d6916;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d4af37;
+            border-radius: 7px;
+            font-family: Georgia, serif;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input:focus, textarea:focus {
+            outline: 2px solid #d4af37;
+        }
+
+        .payment-option {
+            background: #f5f2eb;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e3d4a6;
+        }
+
+        .payment-option input {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            padding: 15px;
+            background: #171109;
+            color: #e8c65a;
+            border: 1px solid #d4af37;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .place-order-btn:hover {
+            background: #d4af37;
+            color: #151515;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #987014;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #151515;
+            color: #d4af37;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+            .checkout-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>✦ ROYAL JEWELLERY ✦</h1>
+    <p>LUXURY • ELEGANCE • TRUST</p>
+</header>
+
+<div class="container">
+
+    <h2>💎 Customer Checkout</h2>
+
+    <form action="/customer/checkout"
+          method="post">
+
+        <!-- Customer Details -->
+        <div class="checkout-card">
+
+            <h3>👤 Customer Details</h3>
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text"
+                       name="name"
+                       th:value="${customerName}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email"
+                       name="email"
+                       th:value="${customerEmail}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel"
+                       name="phone"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       placeholder="Enter 10 digit phone number"
+                       required>
+            </div>
+
+        </div>
+
+        <!-- Delivery Address -->
+        <div class="checkout-card">
+
+            <h3>📍 Delivery Address</h3>
+
+            <div class="form-group">
+                <label>House / Street Address</label>
+                <textarea name="address"
+                          placeholder="Enter your full delivery address"
+                          required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>City</label>
+                <input type="text"
+                       name="city"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>State</label>
+                <input type="text"
+                       name="state"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>PIN Code</label>
+                <input type="text"
+                       name="pincode"
+                       pattern="[0-9]{6}"
+                       maxlength="6"
+                       required>
+            </div>
+
+        </div>
+
+        <!-- Payment Method -->
+        <div class="checkout-card">
+
+            <h3>💳 Payment Method</h3>
+
+            <div class="payment-option">
+                <label>
+                    <input type="radio"
+                           name="paymentMethod"
+                           value="COD"
+                           checked>
+                    Cash on Delivery (COD)
+                </label>
+            </div>
+
+        </div>
+
+        <button type="submit" class="place-order-btn">
+            PLACE ORDER
+        </button>
+
+    </form>
+
+    <a href="/customer/cart" class="back-link">
+        ← Back to Shopping Cart
+    </a>
+
+</div>
+
+<footer>
+    <p>© 2026 Royal Jewellery. All Rights Reserved.</p>
+    <p>Luxury • Elegance • Trust</p>
+</footer>
+
+</body>
+</html>

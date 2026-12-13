@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Royal Jewellery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #151515;
+    color: #f5f2eb;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #080808;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 3px solid #d4af37;
+}
+
+.logo {
+    color: #d4af37;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.logo span {
+    display: block;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #e5d49b;
+    margin-top: 5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #f5f2eb;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #d4af37;
+}
+
+/* HERO */
+.hero {
+    background: radial-gradient(ellipse at center, #302713 0%, #080808 75%);
+    color: #d4af37;
+    text-align: center;
+    padding: 55px 20px 45px;
+    border-bottom: 5px solid #d4af37;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+    content: "✧";
+    position: absolute;
+    font-size: 90px;
+    color: rgba(212, 175, 55, .18);
+    top: 35px;
+}
+
+.hero::before { left: 8%; }
+.hero::after { right: 8%; }
+
+.est {
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 48px;
+    letter-spacing: 5px;
+    font-weight: 600;
+}
+
+.tagline {
+    letter-spacing: 7px;
+    font-size: 13px;
+    margin-top: 13px;
+    color: #e5d49b;
+}
+
+.hero h2 {
+    color: #ffffff;
+    font-family: 'Cinzel', serif;
+    font-size: 21px;
+    letter-spacing: 4px;
+    margin-top: 30px;
+}
+
+.hero p {
+    color: #d4af37;
+    font-size: 19px;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+/* MAIN CONTENT */
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 45px 25px 65px;
+}
+
+.section-heading {
+    font-family: 'Cinzel', serif;
+    font-size: 29px;
+    color: #d4af37;
+    margin-bottom: 28px;
+}
+
+.section-heading::after {
+    content: "";
+    display: block;
+    width: 75px;
+    height: 3px;
+    background: #d4af37;
+    margin-top: 12px;
+}
+
+/* CONTACT CARDS */
+.info-section {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.info-card {
+    background: #201e19;
+    padding: 27px 20px;
+    border: 1px solid #6f5923;
+    border-top: 4px solid #d4af37;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .3);
+    transition: .3s;
+}
+
+.info-card:hover {
+    transform: translateY(-6px);
+    border-color: #d4af37;
+    box-shadow: 0 10px 25px rgba(212, 175, 55, .15);
+}
+
+.info-icon {
+    font-size: 31px;
+    color: #d4af37;
+    margin-bottom: 13px;
+}
+
+.info-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    color: #d4af37;
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #e0d8c5;
+    overflow-wrap: anywhere;
+}
+
+.info-card a {
+    color: #e6c65c;
+    text-decoration: none;
+}
+
+.info-card a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* MESSAGE SECTION */
+.message-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-top: 65px;
+}
+
+.jewellery-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 4px solid #d4af37;
+}
+
+.image-caption {
+    background: #080808;
+    color: #d4af37;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    margin-top: 15px;
+    border: 1px solid #6f5923;
+}
+
+.image-caption h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+}
+
+.image-caption p {
+    color: #e0d8c5;
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+.message-content h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    color: #d4af37;
+    margin-bottom: 12px;
+}
+
+.message-content > p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #d0c7b5;
+    margin-bottom: 20px;
+}
+
+/* CONTACT FORM */
+.contact-form {
+    background: #201e19;
+    border: 2px solid #d4af37;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.contact-form label {
+    display: block;
+    color: #d4af37;
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+/* BLACK INPUT BACKGROUND */
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 17px;
+    border: 1px solid #d4af37;
+    border-radius: 5px;
+    background: #151515;
+    color: #f5f2eb;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    outline: none;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #b8b1a2;
+}
+
+.contact-form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border: 2px solid #d4af37;
+    box-shadow: 0 0 8px rgba(212, 175, 55, .35);
+}
+
+.contact-form button {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e0bd48;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #a77d12, #e5c65c);
+    color: #171006;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.contact-form button:hover {
+    background: #fff0a8;
+    transform: translateY(-2px);
+}
+
+/* ADDRESS */
+.address-section {
+    margin-top: 65px;
+    padding: 35px;
+    text-align: center;
+    background: #201e19;
+    border: 2px solid #d4af37;
+    border-radius: 12px;
+    color: #f4e8c6;
+}
+
+.address-section h2 {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.address-section p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.map-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: linear-gradient(90deg, #b38b1c, #e7cb69);
+    color: #1c1608;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.map-btn:hover {
+    background: #fff0a8;
+}
+
+/* FOOTER */
+footer {
+    background: #080808;
+    color: #e8d8a6;
+    padding: 40px 7% 20px;
+    border-top: 4px solid #d4af37;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 30px;
+}
+
+.footer-column h3 {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.footer-column p,
+.footer-column a {
+    display: block;
+    color: #e0d8c5;
+    font-size: 14px;
+    line-height: 2;
+    text-decoration: none;
+}
+
+.footer-column a:hover {
+    color: #d4af37;
+}
+
+.copyright {
+    border-top: 1px solid #725c27;
+    text-align: center;
+    padding-top: 18px;
+    margin-top: 30px;
+    font-size: 13px;
+    color: #cdbd8c;
+}
+
+/* RESPONSIVE */
+@media(max-width: 950px) {
+    .info-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .message-section {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+        letter-spacing: 2px;
+    }
+
+    .tagline {
+        letter-spacing: 3px;
+        font-size: 10px;
+    }
+
+    .hero::before,
+    .hero::after {
+        display: none;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 450px) {
+    .info-section {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="/" class="logo">
+        ♛ ROYAL JEWELLERY
+        <span>LUXURY • ELEGANCE • TRUST</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About Us</a>
+        <a href="/products/list">Products</a>
+        <a href="/contact">Contact Us</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="est">✧ E S T . 2 0 2 6 ✧</div>
+    <h1>✦ ROYAL JEWELLERY ✦</h1>
+
+    <div class="tagline">
+        L U X U R Y • E L E G A N C E • T R U S T
+    </div>
+
+    <h2>CONTACT US</h2>
+    <p>We are here to make your jewellery experience special</p>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+    <h2 class="section-heading">Get In Touch With Us</h2>
+
+    <!-- CONTACT INFORMATION -->
+    <section class="info-section">
+
+        <div class="info-card">
+            <div class="info-icon">☎</div>
+            <h3>Phone Number</h3>
+            <p>
+                <a href="tel:8220032897">8220032897</a>
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon">✉</div>
+            <h3>Email Address</h3>
+            <p>
+                <a href="mailto:mdharshini598@gmail.com">
+                    mdharshini598@gmail.com
+                </a>
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon">⌖</div>
+            <h3>Our Location</h3>
+            <p>
+                1/308-1, New Mahalakshmi Avenue,
+                Periyamatham Palayam,
+                Press Colony (Post),
+                Coimbatore - 641019.
+            </p>
+
+            <p>
+                <a href="https://maps.app.goo.gl/z1SZ7u2riuW3i7ps6"
+                   target="_blank" rel="noopener">
+                    View Google Maps →
+                </a>
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon">♡</div>
+            <h3>Customer Support</h3>
+            <p>Phone: 8220032897</p>
+            <p>Email: mdharshini598@gmail.com</p>
+        </div>
+
+    </section>
+
+    <!-- MESSAGE SECTION -->
+    <section class="message-section">
+
+        <div>
+            <img class="jewellery-image"
+                 src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1000&q=85"
+                 alt="Royal Jewellery Collection">
+
+            <div class="image-caption">
+                <h3>Royal Jewellery</h3>
+                <p>Timeless Beauty • Trusted Quality • Elegant Designs</p>
+            </div>
+        </div>
+
+        <div class="message-content">
+
+            <h2>Send Us A Message</h2>
+
+            <p>
+                Have questions about our gold, diamond or silver jewellery?
+                Contact us. We would love to hear from you.
+            </p>
+
+            <!-- EMAIL FORM -->
+            <form class="contact-form" onsubmit="sendMessage(event)">
+
+                <label for="name">Your Name</label>
+                <input type="text" id="name"
+                       placeholder="Enter your name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                       placeholder="Enter your email" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone"
+                       placeholder="Enter your phone number"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       title="Enter a valid 10 digit phone number"
+                       required>
+
+                <label for="message">Your Message</label>
+                <textarea id="message"
+                          placeholder="Write your message here..."
+                          required></textarea>
+
+                <button type="submit">SEND MESSAGE →</button>
+
+            </form>
+        </div>
+
+    </section>
+
+    <!-- ADDRESS -->
+    <section class="address-section">
+
+        <h2>✦ Visit Royal Jewellery ✦</h2>
+
+        <p>
+            1/308-1, New Mahalakshmi Avenue,<br>
+            Periyamatham Palayam,<br>
+            Press Colony (Post),<br>
+            Coimbatore - 641019.
+        </p>
+
+        <a class="map-btn"
+           href="https://maps.app.goo.gl/z1SZ7u2riuW3i7ps6"
+           target="_blank" rel="noopener">
+            VIEW LOCATION ON GOOGLE MAPS →
+        </a>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-content">
+
+        <div class="footer-column">
+            <h3>♛ ROYAL JEWELLERY</h3>
+            <p>Luxury • Elegance • Trust</p>
+            <p>
+                Discover timeless beauty with our
+                exclusive jewellery collections.
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/products/list">Products</a>
+            <a href="/contact">Contact Us</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Customer Support</h3>
+            <a href="tel:8220032897">8220032897</a>
+            <a href="mailto:mdharshini598@gmail.com">Email Us</a>
+            <a href="/contact">Location</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Our Address</h3>
+            <p>
+                1/308-1, New Mahalakshmi Avenue,
+                Periyamatham Palayam,
+                Press Colony (Post),
+                Coimbatore - 641019.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Royal Jewellery | All Rights Reserved
+    </div>
+
+</footer>
+
+<!-- SEND MESSAGE JAVASCRIPT -->
+<script>
+function sendMessage(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    const subject = encodeURIComponent(
+        "Royal Jewellery - Customer Enquiry"
+    );
+
+    const body = encodeURIComponent(
+        "ROYAL JEWELLERY - CUSTOMER MESSAGE\n\n" +
+        "Customer Name: " + name + "\n" +
+        "Customer Email: " + email + "\n" +
+        "Customer Phone: " + phone + "\n\n" +
+        "Message:\n" + message
+    );
+
+    const mailUrl =
+        "mailto:mdharshini598@gmail.com" +
+        "?subject=" + subject +
+        "&body=" + body;
+
+    window.location.href = mailUrl;
+}
+</script>
+
+</body>
+</html>

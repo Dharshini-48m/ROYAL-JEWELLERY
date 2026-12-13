@@ -1,0 +1,934 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Jewellery | Customer Reviews</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #d6aa55;
+    --light-gold: #f5d58d;
+    --dark: #080706;
+    --border: rgba(214,170,85,0.35);
+}
+
+body {
+    background: #080706;
+    color: #f8f1e5;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 30px 15px;
+    background: #030302;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    color: var(--light-gold);
+    font-size: 27px;
+    letter-spacing: 3px;
+}
+
+.tagline {
+    color: #bba47b;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-top: 7px;
+}
+
+nav {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+nav a {
+    color: #eee;
+    text-decoration: none;
+    margin: 0 14px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* TITLE */
+.heading {
+    text-align: center;
+    padding: 55px 15px 30px;
+}
+
+.heading .small {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 11px;
+}
+
+.heading h1 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--light-gold);
+    font-size: clamp(35px, 5vw, 55px);
+    margin: 12px 0;
+}
+
+.heading p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* SEARCH, FILTER AND SORT */
+.filter-section {
+    max-width: 1050px;
+    margin: 10px auto 30px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #21170d, #100d09);
+}
+
+.filter-heading {
+    text-align: center;
+    color: var(--light-gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.filter-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+}
+
+.filter-group label {
+    display: block;
+    color: var(--light-gold);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.filter-group input,
+.filter-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #65502e;
+    background: #080706;
+    color: white;
+    border-radius: 7px;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color: var(--gold);
+}
+
+.filter-group select option {
+    background: #15100b;
+    color: white;
+}
+
+.clear-btn {
+    padding: 13px 20px;
+    background: var(--gold);
+    color: #080706;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+.clear-btn:hover {
+    background: var(--light-gold);
+}
+
+.result-count {
+    text-align: center;
+    color: #bba47b;
+    font-size: 12px;
+    margin-top: 17px;
+}
+
+/* REVIEW CARDS */
+.reviews-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px 25px 55px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 350px));
+    justify-content: center;
+    gap: 22px;
+}
+
+.review-card {
+    background: linear-gradient(145deg, #21170d, #100d09);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 27px 22px;
+    text-align: center;
+    transition: .3s;
+    overflow-wrap: anywhere;
+}
+
+.review-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--light-gold);
+    box-shadow: 0 8px 25px rgba(214,170,85,.15);
+}
+
+.customer-icon {
+    width: 72px;
+    height: 72px;
+    margin: auto;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    color: var(--light-gold);
+    background: #302010;
+}
+
+.stars {
+    color: #e7b94f;
+    font-size: 22px;
+    letter-spacing: 3px;
+    margin: 15px 0;
+}
+
+.review-card h3 {
+    color: var(--light-gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+}
+
+.review-card p {
+    color: #c9bda9;
+    font-size: 12px;
+    line-height: 1.9;
+    margin: 10px 0;
+}
+
+.verified {
+    color: #d6aa55;
+    font-size: 10px;
+    margin-top: 12px;
+}
+
+/* ACTION BUTTONS */
+.review-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.edit-btn,
+.delete-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.edit-btn {
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--light-gold);
+}
+
+.edit-btn:hover {
+    background: var(--gold);
+    color: #080706;
+}
+
+.delete-form {
+    margin: 0;
+}
+
+.delete-btn {
+    border: 1px solid #c65c50;
+    background: transparent;
+    color: #ff9b91;
+}
+
+.delete-btn:hover {
+    background: #9e2929;
+    color: white;
+    border-color: #9e2929;
+}
+
+.no-reviews,
+.no-search-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    color: #c9bda9;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #15100b;
+}
+
+.no-reviews h3,
+.no-search-results h3 {
+    color: var(--light-gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+/* FORM SECTION */
+.form-section {
+    max-width: 750px;
+    margin: 10px auto 70px;
+    padding: 35px;
+    border: 1px solid var(--gold);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #21170d, #0b0907);
+    box-shadow: 0 10px 35px rgba(0,0,0,.4);
+}
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-heading h2 {
+    color: var(--light-gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+}
+
+.form-heading p {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--light-gold);
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #65502e;
+    background: #080706;
+    color: white;
+    border-radius: 7px;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* STAR SELECTOR */
+.rating {
+    display: flex;
+    gap: 8px;
+}
+
+.rating span {
+    color: #777;
+    font-size: 32px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.rating span.active,
+.rating span:hover {
+    color: #e7b94f;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(120deg,#b98532,#f8d995,#c18b37);
+    color: #171008;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(214,170,85,.25);
+}
+
+.submit-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* SUCCESS AND ERROR */
+#successMessage,
+#errorMessage {
+    display: none;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+#successMessage {
+    background: #172417;
+    color: #b7e5b7;
+    border: 1px solid #578b57;
+}
+
+#errorMessage {
+    background: #301515;
+    color: #ffb8b8;
+    border: 1px solid #a64b4b;
+}
+
+/* FOOTER */
+footer {
+    background: #030302;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer h3 {
+    color: var(--light-gold);
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+}
+
+footer p {
+    color: #998b77;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+footer a {
+    display: inline-block;
+    color: var(--gold);
+    text-decoration: none;
+    margin-top: 15px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:850px) {
+    .filter-controls {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:750px) {
+    .reviews-container {
+        grid-template-columns: minmax(0, 350px);
+    }
+
+    .form-section {
+        margin: 10px 15px 50px;
+        padding: 23px 17px;
+    }
+
+    .filter-section {
+        margin: 10px 15px 25px;
+        padding: 20px;
+    }
+
+    .filter-controls {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 6px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">♛ ROYAL JEWELLERY ♛</div>
+    <div class="tagline">LUXURY • ELEGANCE • TRUST</div>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/about}">About Us</a>
+    <a th:href="@{/contact}">Contact</a>
+    <a th:href="@{/reviews}">Reviews</a>
+</nav>
+
+<!-- HEADING -->
+<section class="heading">
+    <div class="small">✧ CUSTOMER EXPERIENCES ✧</div>
+    <h1>What Our Customers Say</h1>
+    <p>Every piece tells a story. Discover our customers' experiences.</p>
+</section>
+
+<!-- SEARCH, FILTER AND SORT -->
+<section class="filter-section" th:if="${!#lists.isEmpty(reviews)}">
+
+    <h2 class="filter-heading">✧ Find Customer Reviews ✧</h2>
+
+    <div class="filter-controls">
+
+        <div class="filter-group">
+            <label for="searchName">Search Customer Name</label>
+            <input type="text" id="searchName"
+                   placeholder="Enter customer name...">
+        </div>
+
+        <div class="filter-group">
+            <label for="ratingFilter">Filter By Rating</label>
+            <select id="ratingFilter">
+                <option value="all">All Ratings</option>
+                <option value="5">★★★★★ - 5 Stars</option>
+                <option value="4">★★★★ - 4 Stars</option>
+                <option value="3">★★★ - 3 Stars</option>
+                <option value="2">★★ - 2 Stars</option>
+                <option value="1">★ - 1 Star</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="sortReviews">Sort Reviews</label>
+            <select id="sortReviews">
+                <option value="latest">Latest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="highest">Highest Rating</option>
+                <option value="lowest">Lowest Rating</option>
+            </select>
+        </div>
+
+        <button type="button" class="clear-btn" id="clearFilter">
+            CLEAR
+        </button>
+
+    </div>
+
+    <div class="result-count" id="resultCount"></div>
+</section>
+
+<!-- DATABASE CUSTOMER REVIEWS -->
+<section class="reviews-container" id="reviewsList">
+
+    <div class="review-card"
+         th:each="review : ${reviews}"
+         th:attr="data-name=${review.customerName},
+                  data-rating=${review.rating},
+                  data-id=${review.id}">
+
+        <div class="customer-icon">♙</div>
+
+        <div class="stars">
+            <span th:each="number : ${#numbers.sequence(1,5)}"
+                  th:text="${number <= review.rating ? '★' : '☆'}">★</span>
+        </div>
+
+        <h3 th:text="${review.customerName}">Customer Name</h3>
+
+        <p th:text="${review.feedback}">
+            Customer feedback appears here.
+        </p>
+
+        <div class="verified">
+            ✧ ROYAL JEWELLERY CUSTOMER ✧
+        </div>
+
+        <!-- EDIT AND DELETE -->
+        <div class="review-actions">
+
+            <a class="edit-btn"
+               th:href="@{/reviews/edit/{id}(id=${review.id})}">
+                ✎ EDIT REVIEW
+            </a>
+
+            <form class="delete-form"
+                  th:action="@{/reviews/delete/{id}(id=${review.id})}"
+                  method="post"
+                  onsubmit="return confirm('Are you sure you want to delete this review?');">
+
+                <button type="submit" class="delete-btn">
+                    ✕ DELETE REVIEW
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- NO DATABASE REVIEWS -->
+    <div class="no-reviews" th:if="${#lists.isEmpty(reviews)}">
+        <h3>No Reviews Yet</h3>
+        <p>
+            Be the first customer to share your
+            Royal Jewellery experience!
+        </p>
+    </div>
+
+    <!-- NO SEARCH RESULTS -->
+    <div class="no-search-results" id="noSearchResults"
+         style="display:none;">
+
+        <h3>No Matching Reviews Found</h3>
+        <p>Try another customer name or rating.</p>
+
+    </div>
+
+</section>
+
+<!-- WRITE REVIEW FORM -->
+<section class="form-section">
+
+    <div class="form-heading">
+        <h2>Write Your Review</h2>
+        <p>Your valuable feedback means a lot to us.</p>
+    </div>
+
+    <div id="successMessage">
+        ✓ Thank You! Your Review Has Been Submitted Successfully.
+    </div>
+
+    <div id="errorMessage"></div>
+
+    <form id="reviewForm">
+
+        <div class="form-group">
+            <label for="customerName">Customer Name</label>
+            <input type="text"
+                   id="customerName"
+                   name="customerName"
+                   placeholder="Enter your name"
+                   maxlength="100"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Your Rating</label>
+
+            <div class="rating" id="ratingStars">
+                <span data-value="1">★</span>
+                <span data-value="2">★</span>
+                <span data-value="3">★</span>
+                <span data-value="4">★</span>
+                <span data-value="5">★</span>
+            </div>
+
+            <input type="hidden" id="rating" name="rating" value="0">
+        </div>
+
+        <div class="form-group">
+            <label for="feedback">Your Feedback</label>
+            <textarea id="feedback"
+                      name="feedback"
+                      placeholder="Share your jewellery shopping experience..."
+                      maxlength="1000"
+                      required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitButton">
+            ✧ SUBMIT REVIEW ✧
+        </button>
+
+    </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>♛ ROYAL JEWELLERY ♛</h3>
+    <p>LUXURY • ELEGANCE • TRUST</p>
+    <p>Thank you for being a part of our Royal Family.</p>
+    <a th:href="@{/}">← Back to Home</a>
+    <p>© 2026 Royal Jewellery. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// CUSTOMER REVIEW SEARCH, FILTER AND SORT
+
+const searchName = document.getElementById("searchName");
+const ratingFilter = document.getElementById("ratingFilter");
+const sortReviews = document.getElementById("sortReviews");
+const clearFilter = document.getElementById("clearFilter");
+
+const reviewsList = document.getElementById("reviewsList");
+const noSearchResults = document.getElementById("noSearchResults");
+const resultCount = document.getElementById("resultCount");
+
+const reviewCards = Array.from(
+    document.querySelectorAll(".review-card")
+);
+
+function sortReviewCards() {
+
+    const sortValue = sortReviews.value;
+
+    reviewCards.sort((a, b) => {
+
+        const ratingA = Number(a.dataset.rating);
+        const ratingB = Number(b.dataset.rating);
+
+        const idA = Number(a.dataset.id);
+        const idB = Number(b.dataset.id);
+
+        if (sortValue === "latest") {
+            return idB - idA;
+        }
+
+        if (sortValue === "oldest") {
+            return idA - idB;
+        }
+
+        if (sortValue === "highest") {
+            return ratingB - ratingA || idB - idA;
+        }
+
+        if (sortValue === "lowest") {
+            return ratingA - ratingB || idB - idA;
+        }
+
+        return 0;
+    });
+
+    reviewCards.forEach(card => {
+        reviewsList.insertBefore(card, noSearchResults);
+    });
+}
+
+function filterReviews() {
+
+    const searchValue = searchName.value.trim().toLowerCase();
+    const selectedRating = ratingFilter.value;
+
+    let visibleCount = 0;
+
+    reviewCards.forEach(card => {
+
+        const customerName =
+            (card.dataset.name || "").toLowerCase();
+
+        const customerRating = card.dataset.rating;
+
+        const matchesName =
+            customerName.includes(searchValue);
+
+        const matchesRating =
+            selectedRating === "all" ||
+            customerRating === selectedRating;
+
+        if (matchesName && matchesRating) {
+            card.style.display = "";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    noSearchResults.style.display =
+        reviewCards.length > 0 && visibleCount === 0
+            ? "block"
+            : "none";
+
+    resultCount.innerText =
+        "Showing " + visibleCount + " of " +
+        reviewCards.length + " customer reviews";
+}
+
+if (searchName && ratingFilter && sortReviews && clearFilter) {
+
+    sortReviews.addEventListener("change", function() {
+        sortReviewCards();
+        filterReviews();
+    });
+
+    searchName.addEventListener("input", filterReviews);
+
+    ratingFilter.addEventListener("change", filterReviews);
+
+    clearFilter.addEventListener("click", function() {
+
+        searchName.value = "";
+        ratingFilter.value = "all";
+        sortReviews.value = "latest";
+
+        sortReviewCards();
+        filterReviews();
+    });
+
+    sortReviewCards();
+    filterReviews();
+}
+
+
+// CUSTOMER REVIEW STAR SELECTOR
+
+let selectedRating = 0;
+
+const stars = document.querySelectorAll("#ratingStars span");
+
+stars.forEach(star => {
+
+    star.addEventListener("click", function() {
+
+        selectedRating = Number(this.dataset.value);
+
+        document.getElementById("rating").value = selectedRating;
+
+        stars.forEach(item => {
+
+            item.classList.toggle(
+                "active",
+                Number(item.dataset.value) <= selectedRating
+            );
+
+        });
+    });
+});
+
+
+// SUBMIT CUSTOMER REVIEW
+
+document.getElementById("reviewForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const success = document.getElementById("successMessage");
+        const error = document.getElementById("errorMessage");
+        const button = document.getElementById("submitButton");
+
+        success.style.display = "none";
+        error.style.display = "none";
+
+        if (selectedRating === 0) {
+            error.innerText = "Please select your star rating.";
+            error.style.display = "block";
+            return;
+        }
+
+        const reviewData = {
+
+            customerName:
+                document.getElementById("customerName").value.trim(),
+
+            rating: selectedRating,
+
+            feedback:
+                document.getElementById("feedback").value.trim()
+        };
+
+        if (!reviewData.customerName || !reviewData.feedback) {
+            error.innerText = "Please fill in all fields.";
+            error.style.display = "block";
+            return;
+        }
+
+        button.disabled = true;
+        button.innerText = "SUBMITTING...";
+
+        try {
+
+            const response = await fetch("/reviews/submit", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(reviewData)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message || "Unable to submit your review."
+                );
+            }
+
+            success.innerText =
+                "✓ Thank You! Your Review Has Been Submitted Successfully.";
+
+            success.style.display = "block";
+
+            document.getElementById("reviewForm").reset();
+
+            selectedRating = 0;
+
+            stars.forEach(star => star.classList.remove("active"));
+
+            document.getElementById("rating").value = 0;
+
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+
+        } catch (err) {
+
+            error.innerText =
+                err.message || "Something went wrong. Please try again.";
+
+            error.style.display = "block";
+
+        } finally {
+
+            button.disabled = false;
+            button.innerText = "✧ SUBMIT REVIEW ✧";
+        }
+    }
+);
+
+</script>
+
+</body>
+</html>

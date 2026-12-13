@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Royal Jewellery - Sales Report</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #151515;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #d4af37;
+            text-align: center;
+        }
+
+        .summary {
+            background: #252525;
+            border: 1px solid #d4af37;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .amount {
+            color: #d4af37;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .add-btn {
+            display: inline-block;
+            background: #d4af37;
+            color: #151515;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #252525;
+        }
+
+        th, td {
+            padding: 14px;
+            border: 1px solid #555;
+            text-align: center;
+        }
+
+        th {
+            background: #d4af37;
+            color: #151515;
+        }
+
+        tr:hover {
+            background: #333;
+        }
+
+        .back {
+            color: #d4af37;
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✦ ROYAL JEWELLERY ✦</h1>
+    <h2 style="text-align:center;">SALES REPORT</h2>
+
+    <div class="summary">
+        <h3>Total Sales Amount</h3>
+        <div class="amount">
+            ₹ <span th:text="${#numbers.formatDecimal(totalSales, 1, 2)}">0.00</span>
+        </div>
+    </div>
+
+    <a th:href="@{/sales/create}" class="add-btn">
+        + Add New Sale
+    </a>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Product Name</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total Amount</th>
+            <th>Sale Date</th>
+        </tr>
+
+        <tr th:each="sale : ${sales}">
+            <td th:text="${sale.id}"></td>
+            <td th:text="${sale.productName}"></td>
+            <td th:text="${sale.quantity}"></td>
+            <td th:text="${sale.price}"></td>
+            <td th:text="${sale.totalAmount}"></td>
+            <td th:text="${#temporals.format(sale.saleDate, 'dd-MM-yyyy HH:mm')}"></td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(sales)}">
+            <td colspan="6">No Sales Records Found</td>
+        </tr>
+    </table>
+
+    <a th:href="@{/dashboard}" class="back">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

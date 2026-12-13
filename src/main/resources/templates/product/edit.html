@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Edit Product - Royal Jewellery</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f2eb;
+            color: #222;
+        }
+
+        header {
+            background: #151515;
+            color: #d4af37;
+            padding: 22px 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            color: white;
+            margin-bottom: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        h2 {
+            text-align: center;
+            color: #b08d24;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #151515;
+            color: #d4af37;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #d4af37;
+            color: #151515;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #9b791b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #151515;
+            color: #d4af37;
+            text-align: center;
+            padding: 15px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>✦ Royal Jewellery ✦</h1>
+        <p>Admin Dashboard</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Edit Product</h2>
+
+        <form th:action="@{/products/edit/{id}(id=${product.id})}"
+              method="post"
+              enctype="multipart/form-data">
+
+            <label>Product Name:</label>
+            <input type="text" name="name"
+                   th:value="${product.name}" required>
+
+            <label>Brand:</label>
+            <input type="text" name="brand"
+                   th:value="${product.brand}" required>
+
+            <label>Category:</label>
+            <input type="text" name="category"
+                   th:value="${product.category}" required>
+
+            <label>Price:</label>
+            <input type="number" name="price" step="0.01"
+                   th:value="${product.price}" required>
+
+            <label>Description:</label>
+            <textarea name="description"
+                      th:text="${product.description}" required></textarea>
+
+            <label>Change Product Image:</label>
+            <input type="file" name="image" accept="image/*">
+
+            <button type="submit">Update Product</button>
+
+        </form>
+
+        <a class="back" href="/products/list">
+            ← Back to Product List
+        </a>
+
+    </div>
+
+    <footer>
+        © 2026 Royal Jewellery | Admin Panel
+    </footer>
+
+</body>
+</html>

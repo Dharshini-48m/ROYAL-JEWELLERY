@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Stock List - Royal Jewellery</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #151515;
+            color: #f5f2eb;
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            text-align: center;
+            color: #d4af37;
+        }
+        .top {
+            text-align: center;
+            margin: 30px;
+        }
+        .btn {
+            background: #d4af37;
+            color: black;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: #222;
+        }
+        th, td {
+            padding: 15px;
+            border: 1px solid #d4af37;
+            text-align: center;
+        }
+        th {
+            background: #d4af37;
+            color: black;
+        }
+        .low {
+            color: #ff6464;
+            font-weight: bold;
+        }
+        .normal {
+            color: #7ee787;
+        }
+        .delete {
+            color: #ff6464;
+        }
+    </style>
+</head>
+<body>
+
+<h1>✦ ROYAL JEWELLERY ✦</h1>
+<h2 align="center">STOCK MANAGEMENT</h2>
+
+<div class="top">
+    <a class="btn" th:href="@{/stock/create}">+ ADD NEW STOCK</a>
+    <a class="btn" th:href="@{/dashboard}">DASHBOARD</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Item Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Unit</th>
+            <th>Minimum Stock</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="item : ${stocks}">
+            <td th:text="${item.id}"></td>
+            <td th:text="${item.itemName}"></td>
+            <td th:text="${item.category}"></td>
+            <td th:text="${item.quantity}"></td>
+            <td th:text="${item.unit}"></td>
+            <td th:text="${item.minimumQuantity}"></td>
+
+            <td>
+                <span th:if="${item.quantity <= item.minimumQuantity}"
+                      class="low">LOW STOCK</span>
+                <span th:unless="${item.quantity <= item.minimumQuantity}"
+                      class="normal">AVAILABLE</span>
+            </td>
+
+            <td>
+                <a class="delete"
+                   th:href="@{/stock/delete/{id}(id=${item.id})}"
+                   onclick="return confirm('Delete this stock?')">
+                   Delete
+                </a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

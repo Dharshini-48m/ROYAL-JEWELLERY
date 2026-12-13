@@ -1,0 +1,812 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Jewellery | Luxury Collection</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #d6aa55;
+    --light-gold: #f5d58d;
+    --dark: #080706;
+    --card: #100d09;
+    --border: rgba(214,170,85,0.55);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--dark);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* TOP BAR */
+.topbar {
+    padding: 9px 5%;
+    background: #030302;
+    color: var(--light-gold);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+}
+
+/* NAVBAR */
+.navbar {
+    padding: 13px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: #080706;
+    border-bottom: 2px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: var(--light-gold);
+    font-family: 'Cinzel', serif;
+    font-size: 21px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    display: block;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.nav-actions a {
+    color: var(--light-gold);
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.admin-btn {
+    border: 1px solid var(--gold);
+    padding: 9px 18px;
+    border-radius: 25px;
+    font-size: 11px !important;
+}
+
+/* HERO */
+.hero {
+    min-height: 255px;
+    padding: 35px 7%;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg,rgba(5,4,3,.96),rgba(5,4,3,.72),rgba(5,4,3,.12)),
+    url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1800')
+    center/cover no-repeat;
+    border-bottom: 1px solid var(--gold);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.est {
+    color: var(--light-gold);
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: clamp(43px,6vw,65px);
+    color: #fff0cb;
+    font-weight: 500;
+    font-style: italic;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--light-gold);
+}
+
+.hero p {
+    margin: 15px 0 22px;
+    color: #eee0c8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.gold-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #171008;
+    background: linear-gradient(120deg,#b98532,#f8d995,#c18b37);
+    padding: 11px 28px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.gold-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* SECTION */
+.section {
+    padding: 22px 5%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    color: var(--light-gold);
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 34px;
+}
+
+.section-heading p {
+    font-size: 12px;
+    color: #c6b99f;
+    margin-top: 4px;
+}
+
+/* COLLECTIONS */
+.collections {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 17px;
+}
+
+.collection-card {
+    min-height: 125px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    border: 1.5px solid #c69a3e;
+    border-radius: 12px;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.8)),
+    url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600')
+    center/cover;
+    transition: .35s;
+    cursor: pointer;
+}
+
+.collection-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 25px rgba(214,170,85,.3);
+    border-color: var(--light-gold);
+}
+
+.collection-card .symbol {
+    font-size: 30px;
+    color: var(--light-gold);
+}
+
+.collection-card h3 {
+    color: var(--light-gold);
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 23px;
+}
+
+.collection-card p {
+    color: white;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* PRODUCTS */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+}
+
+.product-card {
+    position: relative;
+    background: #100d09;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(214,170,85,.2);
+}
+
+.product-image {
+    height: 155px;
+    background: #19120b;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.product-card:hover img {
+    transform: scale(1.07);
+}
+
+.new-tag {
+    position: absolute;
+    top: 9px;
+    left: 9px;
+    background: linear-gradient(120deg,#b98532,#f8d995);
+    color: #171008;
+    padding: 4px 13px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.product-info {
+    padding: 9px 12px 12px;
+    text-align: center;
+}
+
+.product-info h3 {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 19px;
+    color: #f8e8c8;
+}
+
+.product-info .brand {
+    color: #b9ad98;
+    font-size: 10px;
+    margin: 3px 0;
+}
+
+.product-info .price {
+    color: var(--light-gold);
+    font-weight: 600;
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+.view-btn {
+    display: inline-block;
+    padding: 6px 17px;
+    border: 1px solid var(--gold);
+    border-radius: 22px;
+    text-decoration: none;
+    color: var(--light-gold);
+    font-size: 11px;
+}
+
+.view-btn:hover {
+    background: var(--gold);
+    color: #080706;
+}
+
+.empty-message {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 40px 15px;
+    color: var(--light-gold);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+}
+
+.filter-reset {
+    display: block;
+    margin: 0 auto 20px;
+    padding: 9px 22px;
+    background: #171009;
+    color: var(--light-gold);
+    border: 1px solid var(--gold);
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+/* BENEFITS */
+.benefits {
+    margin: 10px 2.5% 8px;
+    padding: 15px 12px;
+    border: 1px solid var(--gold);
+    border-radius: 13px;
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 12px;
+    background: #100d09;
+}
+
+.benefit {
+    text-align: center;
+    padding: 5px;
+}
+
+.benefit .icon {
+    font-size: 27px;
+    color: var(--light-gold);
+}
+
+.benefit h4 {
+    color: var(--light-gold);
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 17px;
+    margin: 4px 0;
+}
+
+.benefit p {
+    font-size: 10px;
+    color: #c6b99f;
+}
+
+/* FOOTER */
+footer {
+    background: #030302;
+    border-top: 2px solid var(--gold);
+    padding: 28px 5% 15px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 30px;
+}
+
+footer h3, footer h4 {
+    color: var(--light-gold);
+    font-family: 'Cormorant Garamond',serif;
+    margin-bottom: 10px;
+}
+
+footer p, footer a {
+    color: #b9ad98;
+    font-size: 11px;
+    line-height: 1.9;
+    text-decoration: none;
+    display: block;
+}
+
+footer a:hover {
+    color: var(--gold);
+}
+
+.copyright {
+    border-top: 1px solid #302518;
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 12px;
+    font-size: 11px;
+    color: #d0ad69;
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px) {
+    .product-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .collections {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero {
+        min-height: 350px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .product-image {
+        height: 140px;
+    }
+
+    .benefits {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:430px) {
+    .product-grid,
+    .collections {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <span>♧ Free Shipping on Orders Above ₹50,000</span>
+    <span>♢ Certified Jewellery</span>
+    <span>☎ Customer Support</span>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <a th:href="@{/}" class="logo">
+        ♛ ROYAL JEWELLERY
+        <span>LUXURY • ELEGANCE • TRUST</span>
+    </a>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a href="#collections">Collections</a>
+        <a href="#new-arrivals">New Arrivals</a>
+        <a th:href="@{/about}">About Us</a>
+        <a th:href="@{/reviews}">Reviews</a>
+        <a th:href="@{/contact}">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+        <a href="#new-arrivals" title="Search">⌕</a>
+        <a th:href="@{/dashboard}" class="admin-btn">Admin →</a>
+    </div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="est">✧ EST. 2026 ✧</div>
+
+        <h1>
+            Timeless Beauty...
+            <span>Forever Yours...</span>
+        </h1>
+
+        <p>
+            Discover Our Exquisite Jewellery Collection.
+            Celebrate every special moment with Royal Elegance.
+        </p>
+
+        <a href="#collections" class="gold-btn">
+            Shop Now →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- COLLECTIONS -->
+<section class="section" id="collections">
+
+    <div class="section-heading">
+        <h2>✦ Our Collections ✦</h2>
+        <p>Discover jewellery that defines your elegance</p>
+    </div>
+
+    <div class="collections">
+
+        <div class="collection-card"
+             onclick="filterProducts('Gold')">
+            <div class="symbol">♛</div>
+            <h3>Gold Jewellery</h3>
+            <p>Pure Elegance</p>
+        </div>
+
+        <div class="collection-card"
+             onclick="filterProducts('Diamond')">
+            <div class="symbol">◇</div>
+            <h3>Diamond Jewellery</h3>
+            <p>Forever Shine</p>
+        </div>
+
+        <div class="collection-card"
+             onclick="filterProducts('Silver')">
+            <div class="symbol">✧</div>
+            <h3>Silver Jewellery</h3>
+            <p>Timeless Beauty</p>
+        </div>
+
+        <div class="collection-card"
+             onclick="filterProducts('Temple')">
+            <div class="symbol">♕</div>
+            <h3>Temple Jewellery</h3>
+            <p>Traditional Heritage</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- NEW ARRIVALS -->
+<section class="section" id="new-arrivals">
+
+    <div class="section-heading">
+        <h2 id="productHeading">✦ New Arrivals ✦</h2>
+        <p id="productSubtitle">
+            Be the first to own our latest designs
+        </p>
+    </div>
+
+    <button class="filter-reset"
+            id="resetButton"
+            onclick="showAllProducts()"
+            style="display:none;">
+        ← View All Products
+    </button>
+
+    <div class="product-grid">
+
+        <div class="product-card"
+             th:each="product : ${products}"
+             th:attr="data-category=${product.category}">
+
+            <div class="product-image">
+
+                <img th:if="${product.imageFileName != null and !product.imageFileName.isEmpty()}"
+                     th:src="@{'/' + ${product.imageFileName}}"
+                     th:alt="${product.name}">
+
+                <span th:unless="${product.imageFileName != null and !product.imageFileName.isEmpty()}"
+                      style="display:flex;align-items:center;justify-content:center;height:100%;color:#d6aa55;font-size:45px;">
+                    ♢
+                </span>
+
+                <span class="new-tag">NEW</span>
+
+            </div>
+
+            <div class="product-info">
+
+                <h3 th:text="${product.name}">
+                    Jewellery Name
+                </h3>
+
+                <p class="brand"
+                   th:text="${product.brand}">
+                    Brand
+                </p>
+
+                <div class="price">
+                    ₹<span th:text="${product.price}">0</span>
+                </div>
+
+                <a th:href="@{/products/list}"
+                   class="view-btn">
+                    View Product →
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="empty-message"
+             th:if="${#lists.isEmpty(products)}">
+
+            <h3>No Products Available Yet</h3>
+            <p>Our beautiful jewellery collection is coming soon.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+
+    <div class="benefit">
+        <div class="icon">♢</div>
+        <h4>Certified Jewellery</h4>
+        <p>Quality You Can Trust</p>
+    </div>
+
+    <div class="benefit">
+        <div class="icon">♧</div>
+        <h4>Lifetime Care</h4>
+        <p>Crafted to Last</p>
+    </div>
+
+    <div class="benefit">
+        <div class="icon">♔</div>
+        <h4>Elegant Packaging</h4>
+        <p>A Royal Experience</p>
+    </div>
+
+    <div class="benefit">
+        <div class="icon">☎</div>
+        <h4>Customer Support</h4>
+        <p>We're Always Here</p>
+    </div>
+
+    <div class="benefit">
+        <div class="icon">▣</div>
+        <h4>Secure Shopping</h4>
+        <p>Shop Safe & Secure</p>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+            <h3>♛ ROYAL JEWELLERY</h3>
+            <p>Luxury • Elegance • Trust</p>
+            <p>
+                Discover timeless jewellery crafted
+                to celebrate your most beautiful moments.
+            </p>
+        </div>
+
+        <div>
+            <h4>Quick Links</h4>
+            <a th:href="@{/}">Home</a>
+            <a href="#collections">Collections</a>
+            <a href="#new-arrivals">New Arrivals</a>
+            <a th:href="@{/about}">About Us</a>
+            <a th:href="@{/contact}">Contact Us</a>
+            <a th:href="@{/reviews}">Customer Reviews</a>
+        </div>
+
+        <div>
+            <h4>Our Collections</h4>
+            <a href="#new-arrivals" onclick="filterProducts('Gold')">Gold Jewellery</a>
+            <a href="#new-arrivals" onclick="filterProducts('Diamond')">Diamond Jewellery</a>
+            <a href="#new-arrivals" onclick="filterProducts('Silver')">Silver Jewellery</a>
+            <a href="#new-arrivals" onclick="filterProducts('Temple')">Temple Jewellery</a>
+        </div>
+
+        <div>
+            <h4>Customer Support</h4>
+            <a th:href="@{/contact}">Contact Information</a>
+            <a th:href="@{/reviews}">Customer Reviews</a>
+            <p>Monday – Saturday</p>
+            <p>Luxury • Quality • Trust</p>
+            <a th:href="@{/dashboard}">Admin Panel</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Royal Jewellery. All Rights Reserved.
+    </div>
+
+</footer>
+
+<!-- COLLECTION FILTER -->
+<script>
+
+function filterProducts(category) {
+
+    const products = document.querySelectorAll(".product-card");
+    let found = 0;
+
+    products.forEach(product => {
+
+        const productCategory =
+            product.getAttribute("data-category");
+
+        if (productCategory &&
+            productCategory.trim().toLowerCase().includes(category.toLowerCase())) {
+
+            product.style.display = "block";
+            found++;
+
+        } else {
+
+            product.style.display = "none";
+
+        }
+
+    });
+
+    document.getElementById("productHeading").innerText =
+        "✦ " + category + " Collection ✦";
+
+    document.getElementById("productSubtitle").innerText =
+        found + " " + category + " products available";
+
+    document.getElementById("resetButton").style.display = "block";
+
+    if (found === 0) {
+
+        document.getElementById("productSubtitle").innerText =
+            "No " + category + " products available yet.";
+
+    }
+
+    document.getElementById("new-arrivals").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+function showAllProducts() {
+
+    const products = document.querySelectorAll(".product-card");
+
+    products.forEach(product => {
+        product.style.display = "block";
+    });
+
+    document.getElementById("productHeading").innerText =
+        "✦ New Arrivals ✦";
+
+    document.getElementById("productSubtitle").innerText =
+        "Be the first to own our latest designs";
+
+    document.getElementById("resetButton").style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>

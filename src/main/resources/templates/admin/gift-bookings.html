@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Royal Jewellery | Gift Bookings</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #100e0a, #292013, #151515, #3a2b12);
+    background-attachment: fixed;
+    color: #f5f2eb;
+}
+
+header {
+    background: #151515;
+    color: #d4af37;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 3px solid #d4af37;
+}
+
+header h1 {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 4px;
+}
+
+header p {
+    color: #eee;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+
+.container {
+    max-width: 1250px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+h2 {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #e0d8c5;
+    margin-bottom: 30px;
+}
+
+.table-container {
+    overflow-x: auto;
+    background: #201c12;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(212,175,55,0.15);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1100px;
+}
+
+th {
+    background: #080807;
+    color: #d4af37;
+    padding: 15px;
+    text-align: left;
+    font-size: 13px;
+    border-bottom: 2px solid #8d7029;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #514326;
+    font-size: 13px;
+    vertical-align: top;
+    color: #f5f2eb;
+}
+
+tr:hover td {
+    background: #332b19;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 11px;
+    background: #24452b;
+    color: #a5e6ad;
+}
+
+.cancelled {
+    background: #542126;
+    color: #ffb4b4;
+}
+
+.cancel-btn {
+    background: #a51d2d;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+}
+
+.cancel-btn:hover {
+    background: #750d1a;
+}
+
+.cancelled-btn {
+    background: #514b3e;
+    color: #e5c65c;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-bottom: 25px;
+    padding: 10px 18px;
+    background: linear-gradient(90deg, #a77d12, #e5c65c);
+    color: #171109;
+    text-decoration: none;
+    border: 1px solid #d4af37;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.back-btn:hover {
+    background: #fff0a8;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #e0d8c5;
+}
+
+footer {
+    background: #080808;
+    color: #d4af37;
+    text-align: center;
+    padding: 20px;
+    border-top: 2px solid #d4af37;
+    font-size: 13px;
+}
+
+footer p {
+    margin-top: 8px;
+    color: #e0d8c5;
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    header h1 {
+        font-size: 21px;
+        letter-spacing: 2px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>✦ ROYAL JEWELLERY ✦</h1>
+    <p>LUXURY • ELEGANCE • TRUST</p>
+
+</header>
+
+<div class="container">
+
+    <a href="/dashboard" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+    <h2>🎁 Gift Booking Management</h2>
+
+    <p class="subtitle">
+        View and Manage Customer Gift Bookings
+    </p>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Recipient Name</th>
+                    <th>Mobile</th>
+                    <th>Occasion</th>
+                    <th>Jewellery</th>
+                    <th>Address</th>
+                    <th>Delivery Date</th>
+                    <th>Gift Wrapping</th>
+                    <th>Gift Message</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="booking : ${bookings}">
+
+                    <td th:text="${booking.id}"></td>
+
+                    <td th:text="${booking.recipientName}"></td>
+
+                    <td th:text="${booking.mobile}"></td>
+
+                    <td th:text="${booking.occasion}"></td>
+
+                    <td th:text="${booking.jewellery}"></td>
+
+                    <td th:text="${booking.address}"></td>
+
+                    <td th:text="${booking.deliveryDate}"></td>
+
+                    <td th:text="${booking.giftWrapping != null ? booking.giftWrapping : 'No'}"></td>
+
+                    <td th:text="${booking.giftMessage != null && !booking.giftMessage.isEmpty() ? booking.giftMessage : 'No Message'}"></td>
+
+                    <td>
+                        <span class="status"
+                              th:classappend="${booking.status == 'Cancelled'} ? 'cancelled' : ''"
+                              th:text="${booking.status}">
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <form th:if="${booking.status != 'Cancelled'}"
+                              th:action="@{/admin/gift-bookings/cancel/{id}(id=${booking.id})}"
+                              method="post"
+                              onsubmit="return confirm('Are you sure you want to cancel this gift booking?');">
+
+                            <button type="submit" class="cancel-btn">
+                                Cancel Gift
+                            </button>
+
+                        </form>
+
+                        <span th:if="${booking.status == 'Cancelled'}"
+                              class="cancelled-btn">
+                            Cancelled
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(bookings)}">
+                    <td colspan="11" class="empty">
+                        No Gift Bookings Available
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<footer>
+
+    ✦ ROYAL JEWELLERY ✦
+
+    <p>Making Every Celebration More Precious</p>
+
+    <p>© 2026 Royal Jewellery. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Jewellery | Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #151515;
+    color: #f5f2eb;
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #201c12, #080807);
+    color: #fff;
+    padding: 25px 10px;
+    flex-shrink: 0;
+    border-right: 2px solid #8d7029;
+}
+
+.logo {
+    text-align: center;
+    color: #d4af37;
+    padding: 25px 0 35px;
+    border-bottom: 1px solid #80651c;
+}
+
+.logo .crown {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.logo h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+}
+
+.logo p {
+    margin-top: 18px;
+    color: #e0d8c5;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.sidebar nav {
+    margin-top: 18px;
+}
+
+.sidebar nav a {
+    display: block;
+    padding: 16px 12px;
+    margin: 8px 0;
+    color: #f5f2eb;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: linear-gradient(120deg, #a77d12, #e5c65c);
+    color: #17120a;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, .2);
+}
+
+/* MAIN */
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* HEADER */
+.header {
+    background: radial-gradient(circle, #302713, #090806);
+    color: #d4af37;
+    text-align: center;
+    padding: 35px 15px 40px;
+    border-bottom: 5px solid #d4af37;
+}
+
+.est {
+    letter-spacing: 5px;
+    font-size: 14px;
+}
+
+.header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(25px, 4vw, 43px);
+    letter-spacing: 5px;
+    margin: 14px 0;
+}
+
+.tagline {
+    letter-spacing: 7px;
+    font-size: 14px;
+    color: #e5d49b;
+}
+
+.header h2 {
+    color: white;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 5px;
+    margin-top: 35px;
+    font-size: 22px;
+}
+
+.welcome {
+    margin-top: 10px;
+    font-style: italic;
+    font-size: 20px;
+    color: #d4af37;
+}
+
+/* CONTENT */
+.content {
+    padding: 30px;
+}
+
+.content > h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 27px;
+    color: #d4af37;
+    margin-bottom: 25px;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: linear-gradient(145deg, #252219, #181714);
+    border: 1px solid #80651c;
+    border-top: 4px solid #d4af37;
+    border-radius: 14px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #d4af37;
+    box-shadow: 0 9px 22px rgba(212, 175, 55, 0.16);
+}
+
+.card-icon {
+    font-size: 32px;
+    color: #d4af37;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-family: 'Cinzel', serif;
+    color: #e5c65c;
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.card .number {
+    font-size: 38px;
+    font-weight: bold;
+    color: #f5f2eb;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #d0c7b5;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+.card a {
+    display: inline-block;
+    background: linear-gradient(90deg, #a77d12, #e5c65c);
+    color: #171109;
+    padding: 12px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    border: 1px solid #d4af37;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.card a:hover {
+    background: #fff0a8;
+    transform: scale(1.04);
+}
+
+/* SECTION */
+.section-title {
+    margin: 40px 0 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    color: #d4af37;
+}
+
+/* REVIEW ANALYTICS */
+.analytics-box {
+    background: linear-gradient(145deg, #252219, #181714);
+    border: 1px solid #80651c;
+    border-top: 4px solid #d4af37;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+}
+
+.analytics-box h3 {
+    font-family: 'Cinzel', serif;
+    color: #e5c65c;
+    margin-bottom: 25px;
+    font-size: 21px;
+}
+
+.rating-row {
+    display: grid;
+    grid-template-columns: 65px 1fr 45px;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.rating-label {
+    font-weight: bold;
+    color: #e5c65c;
+}
+
+.rating-track {
+    height: 15px;
+    background: #49402b;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.rating-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #a77d12, #f5d878);
+    border-radius: 20px;
+    min-width: 0;
+}
+
+.rating-count {
+    text-align: right;
+    font-weight: bold;
+    color: #f5f2eb;
+}
+
+.analytics-note {
+    margin-top: 25px;
+    color: #d0c7b5;
+    font-style: italic;
+}
+
+/* FOOTER */
+.footer {
+    background: #080808;
+    color: #d4af37;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 45px;
+    border-top: 4px solid #d4af37;
+}
+
+.footer h3 {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 2px;
+}
+
+.footer p {
+    margin: 10px;
+    color: #e0d8c5;
+    line-height: 1.6;
+}
+
+/* MOBILE */
+@media(max-width: 850px) {
+    .dashboard-layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        border-right: none;
+        border-bottom: 2px solid #d4af37;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .sidebar nav a {
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+
+@media(max-width: 650px) {
+    .content {
+        padding: 20px 14px;
+    }
+
+    .tagline {
+        letter-spacing: 3px;
+        font-size: 11px;
+    }
+
+    .analytics-box {
+        padding: 20px 12px;
+    }
+
+    .rating-row {
+        grid-template-columns: 48px 1fr 30px;
+        gap: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="crown">♛</div>
+            <h3>✦ ROYAL JEWELLERY ✦</h3>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav>
+            <a href="/dashboard" class="active">🏠 Dashboard</a>
+            <a href="/products/create">➕ Add Product</a>
+            <a href="/products/list">💍 View Products</a>
+            <a href="/products/list">⚙ Manage Products</a>
+            <a href="/sales">📊 Sales Report</a>
+            <a href="/reviews">⭐ Customer Reviews</a>
+            <a href="/customer/gift-booking">🎁 Gift Booking</a>
+            <a href="/admin/gift-bookings">🎁 View Gift Bookings</a>
+
+            <a th:href="@{/customer/membership}">👑 Royal Membership</a>
+
+            <!-- BOTH MENUS OPEN SAME PAGE -->
+            <a th:href="@{/admin/design-requests}">
+                💎 Custom Design Studio
+            </a>
+
+            <a th:href="@{/admin/design-requests}">
+                💎 Custom Design Requests
+            </a>
+
+            <a href="/">🌐 Home Page</a>
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <p class="est">✧ E S T . 2 0 2 6 ✧</p>
+
+            <h1>✦ ROYAL JEWELLERY ✦</h1>
+
+            <p class="tagline">
+                L U X U R Y • E L E G A N C E • T R U S T
+            </p>
+
+            <h2>ADMIN DASHBOARD</h2>
+
+            <p class="welcome">
+                Welcome to the Royal Experience
+            </p>
+
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="content">
+
+            <h2>Welcome to Royal Jewellery Admin Panel!</h2>
+
+            <!-- PRODUCT CARDS -->
+            <div class="cards">
+
+                <div class="card">
+                    <div class="card-icon">💍</div>
+                    <h3>Total Products</h3>
+                    <div class="number" th:text="${totalProducts}">0</div>
+                    <p>Total products available in your collection.</p>
+                    <a href="/products/list">View Products →</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">➕</div>
+                    <h3>Add New Product</h3>
+                    <p>Add new gold, diamond and jewellery collections.</p>
+                    <a href="/products/create">Add Product →</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">⚙️</div>
+                    <h3>Manage Products</h3>
+                    <p>Edit product details or delete existing products.</p>
+                    <a href="/products/list">Manage Products →</a>
+                </div>
+
+            </div>
+
+            <!-- CUSTOM DESIGN SECTION -->
+            <h2 class="section-title">Custom Jewellery Design</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <div class="card-icon">💎</div>
+                    <h3>Custom Design Studio</h3>
+                    <p>Design your dream jewellery and manage submitted design requests.</p>
+                    <a th:href="@{/admin/design-requests}">
+                        Open Custom Design Page →
+                    </a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📋</div>
+                    <h3>Custom Design Requests</h3>
+                    <p>View customer designs and manage ACCEPT / REJECT status.</p>
+                    <a th:href="@{/admin/design-requests}">
+                        Open Custom Design Page →
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- CATEGORY SECTION -->
+            <h2 class="section-title">Jewellery Collections</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <div class="card-icon">👑</div>
+                    <h3>Gold Collection</h3>
+                    <div class="number" th:text="${goldCount}">0</div>
+                    <p>Available gold jewellery products.</p>
+                    <a href="/products/list">Explore →</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">💎</div>
+                    <h3>Diamond Collection</h3>
+                    <div class="number" th:text="${diamondCount}">0</div>
+                    <p>Available diamond jewellery products.</p>
+                    <a href="/products/list">Explore →</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">✨</div>
+                    <h3>Silver Collection</h3>
+                    <div class="number" th:text="${silverCount}">0</div>
+                    <p>Available silver jewellery products.</p>
+                    <a href="/products/list">Explore →</a>
+                </div>
+
+            </div>
+
+            <!-- BUSINESS OVERVIEW -->
+            <h2 class="section-title">Business Overview</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <div class="card-icon">💰</div>
+                    <h3>Total Sales</h3>
+                    <div class="number"
+                         th:text="${#numbers.formatDecimal(totalSales, 1, 2)}">
+                        0.00
+                    </div>
+                    <p>Total sales amount.</p>
+                    <a href="/sales">Sales Report →</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">⭐</div>
+                    <h3>Total Reviews</h3>
+                    <div class="number" th:text="${totalReviews}">0</div>
+                    <p>Customer reviews received.</p>
+                    <a href="/reviews">View Reviews →</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🌟</div>
+                    <h3>Average Rating</h3>
+                    <div class="number">
+                        <span th:text="${#numbers.formatDecimal(averageRating, 1, 1)}">0.0</span>
+                        / 5
+                    </div>
+                    <p>Average customer satisfaction rating.</p>
+                    <a href="/reviews">View Feedback →</a>
+                </div>
+
+            </div>
+
+            <!-- REVIEW ANALYTICS -->
+            <h2 class="section-title">⭐ Customer Review Analytics</h2>
+
+            <div class="analytics-box">
+
+                <h3>Rating Distribution</h3>
+
+                <div class="rating-row">
+                    <div class="rating-label">5 ⭐</div>
+                    <div class="rating-track">
+                        <div class="rating-fill"
+                             th:style="'width:' + (${totalReviews > 0 ? fiveStarCount * 100.0 / totalReviews : 0}) + '%'">
+                        </div>
+                    </div>
+                    <div class="rating-count" th:text="${fiveStarCount}">0</div>
+                </div>
+
+                <div class="rating-row">
+                    <div class="rating-label">4 ⭐</div>
+                    <div class="rating-track">
+                        <div class="rating-fill"
+                             th:style="'width:' + (${totalReviews > 0 ? fourStarCount * 100.0 / totalReviews : 0}) + '%'">
+                        </div>
+                    </div>
+                    <div class="rating-count" th:text="${fourStarCount}">0</div>
+                </div>
+
+                <div class="rating-row">
+                    <div class="rating-label">3 ⭐</div>
+                    <div class="rating-track">
+                        <div class="rating-fill"
+                             th:style="'width:' + (${totalReviews > 0 ? threeStarCount * 100.0 / totalReviews : 0}) + '%'">
+                        </div>
+                    </div>
+                    <div class="rating-count" th:text="${threeStarCount}">0</div>
+                </div>
+
+                <div class="rating-row">
+                    <div class="rating-label">2 ⭐</div>
+                    <div class="rating-track">
+                        <div class="rating-fill"
+                             th:style="'width:' + (${totalReviews > 0 ? twoStarCount * 100.0 / totalReviews : 0}) + '%'">
+                        </div>
+                    </div>
+                    <div class="rating-count" th:text="${twoStarCount}">0</div>
+                </div>
+
+                <div class="rating-row">
+                    <div class="rating-label">1 ⭐</div>
+                    <div class="rating-track">
+                        <div class="rating-fill"
+                             th:style="'width:' + (${totalReviews > 0 ? oneStarCount * 100.0 / totalReviews : 0}) + '%'">
+                        </div>
+                    </div>
+                    <div class="rating-count" th:text="${oneStarCount}">0</div>
+                </div>
+
+                <p class="analytics-note">
+                    Rating distribution is calculated automatically
+                    from customer reviews.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <h3>✦ ROYAL JEWELLERY ✦</h3>
+
+            <p>Luxury • Elegance • Trust</p>
+
+            <p>
+                Discover timeless jewellery collections
+                crafted with beauty and elegance.
+            </p>
+
+            <p>
+                © 2026 Royal Jewellery. All Rights Reserved.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Customer Review | Royal Jewellery</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #111;
+            color: #f5f2eb;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .edit-container {
+            width: 100%;
+            max-width: 600px;
+            background: #1b1b1b;
+            border: 1px solid #b89535;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 30px;
+            font-size: 13px;
+        }
+
+        label {
+            display: block;
+            color: #d4af37;
+            margin: 18px 0 8px;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            background: #292929;
+            border: 1px solid #555;
+            border-radius: 6px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #d4af37;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        button, .cancel-btn {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .update-btn {
+            background: #d4af37;
+            color: #111;
+        }
+
+        .update-btn:hover {
+            background: #f0cf62;
+        }
+
+        .cancel-btn {
+            background: #444;
+            color: white;
+        }
+
+        .cancel-btn:hover {
+            background: #555;
+        }
+
+        @media(max-width: 500px) {
+            .edit-container {
+                padding: 25px 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="edit-container">
+
+    <h1>✦ Edit Review ✦</h1>
+    <p class="subtitle">ROYAL JEWELLERY • CUSTOMER EXPERIENCE</p>
+
+    <form th:action="@{/reviews/update/{id}(id=${review.id})}"
+          th:object="${review}"
+          method="post">
+
+        <label>Customer Name</label>
+        <input type="text"
+               th:field="*{customerName}"
+               placeholder="Enter customer name"
+               required>
+
+        <label>Rating</label>
+        <select th:field="*{rating}" required>
+            <option value="5">★★★★★ - Excellent</option>
+            <option value="4">★★★★ - Very Good</option>
+            <option value="3">★★★ - Good</option>
+            <option value="2">★★ - Average</option>
+            <option value="1">★ - Poor</option>
+        </select>
+
+        <label>Customer Feedback</label>
+        <textarea th:field="*{feedback}"
+                  placeholder="Write your feedback..."
+                  required></textarea>
+
+        <div class="buttons">
+            <button type="submit" class="update-btn">
+                UPDATE REVIEW
+            </button>
+
+            <a th:href="@{/reviews}" class="cancel-btn">
+                CANCEL
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

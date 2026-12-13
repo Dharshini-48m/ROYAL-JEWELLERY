@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Design Studio | Royal Jewellery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111;
+    color: #f5f2eb;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+header {
+    background: #080808;
+    text-align: center;
+    padding: 25px;
+    border-bottom: 2px solid #b99745;
+}
+
+.logo {
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    font-size: 27px;
+    letter-spacing: 4px;
+}
+
+.subtitle {
+    color: #c6ad76;
+    letter-spacing: 4px;
+    margin-top: 8px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+h1, h2 {
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 12px;
+}
+
+.page-description {
+    text-align: center;
+    color: #c6ad76;
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.message {
+    text-align: center;
+    padding: 13px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.success {
+    background: #183c28;
+    color: #9ff0b5;
+}
+
+.error {
+    background: #4b1c1c;
+    color: #ffb5b5;
+}
+
+.panel {
+    background: #1c1c1c;
+    border: 1px solid #806b35;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 35px;
+}
+
+.panel h2 {
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    color: #d8bd76;
+    font-size: 18px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #806b35;
+    border-radius: 6px;
+    background: #111;
+    color: #fff;
+    font-family: inherit;
+    font-size: 17px;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.submit-btn {
+    background: linear-gradient(90deg, #a77d12, #e5c65c);
+    color: #171109;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #fff0a8;
+}
+
+.request-card {
+    background: #1c1c1c;
+    border: 1px solid #806b35;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 25px;
+}
+
+.design-image {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #b99745;
+}
+
+.details h3 {
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 15px;
+}
+
+.details p {
+    font-size: 18px;
+    margin: 9px 0;
+    overflow-wrap: anywhere;
+}
+
+.details strong {
+    color: #d8bd76;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.PENDING {
+    background: #55451e;
+    color: #ffdf80;
+}
+
+.ACCEPTED {
+    background: #17472b;
+    color: #a1f3b4;
+}
+
+.REJECTED {
+    background: #581f1f;
+    color: #ffb2b2;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.actions form {
+    margin: 0;
+}
+
+.actions button {
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.accept {
+    background: #248447;
+    color: white;
+}
+
+.reject {
+    background: #a52e2e;
+    color: white;
+}
+
+.processed {
+    margin-top: 18px;
+    color: #d4af37;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.no-data {
+    text-align: center;
+    padding: 35px;
+    color: #d4af37;
+    border: 1px dashed #806b35;
+    border-radius: 10px;
+    font-size: 21px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 20px;
+    color: #d4af37;
+    text-decoration: none;
+    font-size: 19px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #a99461;
+    border-top: 1px solid #594820;
+}
+
+@media(max-width:700px) {
+    .request-card,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .design-image {
+        height: 230px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ ROYAL JEWELLERY ✦</div>
+    <div class="subtitle">CUSTOM DESIGN STUDIO & MANAGEMENT</div>
+</header>
+
+<div class="container">
+
+    <h1>✦ DESIGN YOUR DREAM JEWELLERY ✦</h1>
+    <p class="page-description">
+        Create a unique piece that reflects your style.
+    </p>
+
+    <div th:if="${success}" class="message success"
+         th:text="${success}"></div>
+
+    <div th:if="${error}" class="message error"
+         th:text="${error}"></div>
+
+    <!-- DESIGN FORM -->
+    <section class="panel">
+        <h2>💎 Custom Design Form</h2>
+
+        <p style="text-align:center; margin-bottom:20px; color:#c6ad76;"
+           th:if="${customer != null}">
+            Welcome, <span th:text="${customer.name}"></span> 👑
+        </p>
+
+        <form th:action="@{/customer/custom-design}"
+              method="post"
+              enctype="multipart/form-data">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Jewellery Type</label>
+                    <select name="jewelleryType" required>
+                        <option value="">Select Jewellery Type</option>
+                        <option value="Ring">💍 Ring</option>
+                        <option value="Necklace">📿 Necklace</option>
+                        <option value="Earrings">👂 Earrings</option>
+                        <option value="Bracelet">✨ Bracelet</option>
+                        <option value="Bangle">Bangle</option>
+                        <option value="Pendant">Pendant</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Preferred Material</label>
+                    <select name="material" required>
+                        <option value="">Select Material</option>
+                        <option value="22K Gold">22K Gold</option>
+                        <option value="18K Gold">18K Gold</option>
+                        <option value="Diamond">Diamond</option>
+                        <option value="Silver">Silver</option>
+                        <option value="Platinum">Platinum</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Your Budget</label>
+                    <select name="budget" required>
+                        <option value="">Select Budget</option>
+                        <option value="Below ₹10,000">Below ₹10,000</option>
+                        <option value="₹10,000 - ₹25,000">₹10,000 - ₹25,000</option>
+                        <option value="₹25,000 - ₹50,000">₹25,000 - ₹50,000</option>
+                        <option value="₹50,000 - ₹1,00,000">₹50,000 - ₹1,00,000</option>
+                        <option value="Above ₹1,00,000">Above ₹1,00,000</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Upload Your Design Image</label>
+                    <input type="file" name="designImage"
+                           accept=".jpg,.jpeg,.png,.webp">
+                </div>
+
+                <div class="field full">
+                    <label>Describe Your Jewellery Design</label>
+                    <textarea name="description"
+                              placeholder="Describe your dream jewellery design..."
+                              required></textarea>
+                </div>
+
+                <div class="field full">
+                    <button class="submit-btn" type="submit">
+                        ✦ SUBMIT DESIGN REQUEST ✦
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </section>
+
+    <!-- SUBMITTED REQUESTS -->
+    <section>
+        <h2 style="margin-bottom:12px;">
+            ✦ SUBMITTED DESIGN REQUESTS ✦
+        </h2>
+
+        <p class="page-description">
+            Track customer requests and manage their latest status.
+        </p>
+
+        <div th:if="${#lists.isEmpty(designRequests)}"
+             class="no-data">
+            💎 No Custom Design Requests Available
+        </div>
+
+        <div th:each="request : ${designRequests}"
+             class="request-card">
+
+            <div>
+                <img class="design-image"
+                     th:if="${request.imageFileName != null and !request.imageFileName.isEmpty()}"
+                     th:src="@{'/uploads/custom-designs/' + ${request.imageFileName}}"
+                     alt="Customer Design">
+
+                <p th:if="${request.imageFileName == null or request.imageFileName.isEmpty()}">
+                    No image uploaded
+                </p>
+            </div>
+
+            <div class="details">
+                <h3>
+                    💎 CUSTOM DESIGN REQUEST #
+                    <span th:text="${request.id}"></span>
+                </h3>
+
+                <p><strong>Customer:</strong>
+                    <span th:text="${request.customerName}"></span>
+                </p>
+
+                <p><strong>Email:</strong>
+                    <span th:text="${request.customerEmail}"></span>
+                </p>
+
+                <p><strong>Jewellery Type:</strong>
+                    <span th:text="${request.jewelleryType}"></span>
+                </p>
+
+                <p><strong>Material:</strong>
+                    <span th:text="${request.material}"></span>
+                </p>
+
+                <p><strong>Budget:</strong>
+                    <span th:text="${request.budget}"></span>
+                </p>
+
+                <p><strong>Request ID:</strong>
+                    <span th:text="${request.id}"></span>
+                </p>
+
+                <p><strong>Request Date:</strong>
+                    <span th:text="${request.createdAt}"></span>
+                </p>
+
+                <p><strong>Design Description:</strong></p>
+                <p th:text="${request.description}"></p>
+
+                <p>
+                    <strong>Request Status:</strong>
+                    <span class="status"
+                          th:classappend="${request.status}"
+                          th:text="${request.status}"></span>
+                </p>
+
+                <div class="actions"
+                     th:if="${request.status == 'PENDING'}">
+
+                    <form th:action="@{/admin/design-requests/accept/{id}(id=${request.id})}"
+                          method="post"
+                          onsubmit="return confirm('Accept this design request?');">
+                        <button type="submit" class="accept">
+                            ✓ ACCEPT
+                        </button>
+                    </form>
+
+                    <form th:action="@{/admin/design-requests/reject/{id}(id=${request.id})}"
+                          method="post"
+                          onsubmit="return confirm('Reject this design request?');">
+                        <button type="submit" class="reject">
+                            ✕ REJECT
+                        </button>
+                    </form>
+
+                </div>
+
+                <p class="processed"
+                   th:if="${request.status != 'PENDING'}">
+                    This request has already been processed.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <a class="back" th:href="@{/dashboard}">
+        ← Back to Admin Dashboard
+    </a>
+
+</div>
+
+<footer>
+    © 2026 Royal Jewellery | Luxury • Elegance • Trust
+</footer>
+
+</body>
+</html>

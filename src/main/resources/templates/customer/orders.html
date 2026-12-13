@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Royal Jewellery | My Orders</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #151515;
+            color: #f5f2eb;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #090909, #252219, #090909);
+            color: #d4af37;
+            text-align: center;
+            padding: 35px 20px;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 30px;
+            letter-spacing: 5px;
+        }
+
+        header p {
+            margin-top: 10px;
+            color: #e0d8c5;
+            letter-spacing: 5px;
+            font-size: 11px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-heading h2 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 27px;
+            letter-spacing: 2px;
+        }
+
+        .page-heading p {
+            color: #aaa;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .gold-line {
+            width: 90px;
+            height: 2px;
+            background: #d4af37;
+            margin: 15px auto;
+        }
+
+        .message {
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background: #18351f;
+            color: #b9efc2;
+            border: 1px solid #3e8d50;
+            text-align: center;
+        }
+
+        .message.error {
+            background: #3b1919;
+            color: #ffbaba;
+            border: 1px solid #a94444;
+        }
+
+        .empty-orders {
+            background: #211f1a;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 14px;
+            border: 1px solid #796326;
+        }
+
+        .empty-orders .order-icon {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .empty-orders h3 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .empty-orders p {
+            color: #c5bda9;
+        }
+
+        .order-card {
+            background: linear-gradient(145deg, #252219, #1b1a16);
+            padding: 28px;
+            border-radius: 13px;
+            border: 1px solid #796326;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,.3);
+            transition: .3s;
+        }
+
+        .order-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-3px);
+        }
+
+        .order-card h3 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 21px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #655323;
+        }
+
+        .order-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .order-details p {
+            background: #171612;
+            border: 1px solid #393326;
+            border-radius: 7px;
+            padding: 13px;
+            line-height: 1.7;
+            color: #c5bda9;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .order-details strong {
+            display: block;
+            color: #d4af37;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 16px;
+            border-radius: 20px;
+            background: #4b3c14;
+            color: #f4d36e;
+            border: 1px solid #d4af37;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .cancelled {
+            background: #481d1d;
+            color: #ffaaaa;
+            border-color: #a94444;
+        }
+
+        .cancel-btn {
+            margin-top: 22px;
+            padding: 12px 24px;
+            background: transparent;
+            color: #ff8888;
+            border: 1px solid #a94444;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: .3s;
+        }
+
+        .cancel-btn:hover {
+            background: #a32020;
+            color: white;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: #d4af37;
+            color: #151515;
+            border: 1px solid #d4af37;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: .3s;
+        }
+
+        .shop-btn:hover {
+            background: transparent;
+            color: #d4af37;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        footer {
+            background: #090909;
+            color: #d4af37;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 70px;
+            border-top: 2px solid #796326;
+        }
+
+        footer p {
+            margin: 6px 0;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #c5bda9;
+        }
+
+        @media(max-width: 650px) {
+            header h1 {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+
+            header p {
+                letter-spacing: 2px;
+            }
+
+            .container {
+                margin: 25px auto;
+                padding: 15px;
+            }
+
+            .page-heading h2 {
+                font-size: 21px;
+            }
+
+            .order-card {
+                padding: 20px;
+            }
+
+            .order-details {
+                grid-template-columns: 1fr;
+            }
+
+            .cancel-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>✦ ROYAL JEWELLERY ✦</h1>
+    <p>L U X U R Y • E L E G A N C E • T R U S T</p>
+</header>
+
+<div class="container">
+
+    <div class="page-heading">
+        <h2>✧ My Orders ✧</h2>
+        <div class="gold-line"></div>
+        <p>Track your purchases and manage your orders.</p>
+    </div>
+
+    <div class="message"
+         th:if="${success}"
+         th:text="${success}">
+    </div>
+
+    <div class="message error"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
+
+    <!-- Empty Orders -->
+
+    <div class="empty-orders"
+         th:if="${#lists.isEmpty(orders)}">
+
+        <div class="order-icon">📦</div>
+
+        <h3>No Orders Yet!</h3>
+
+        <p>Your placed orders will appear here.</p>
+
+        <a href="/products/list" class="shop-btn">
+            START SHOPPING
+        </a>
+
+    </div>
+
+    <!-- Order Cards -->
+
+    <div th:each="order : ${orders}" class="order-card">
+
+        <h3>
+            ✦ Order #<span th:text="${order.id}"></span>
+        </h3>
+
+        <div class="order-details">
+
+            <p>
+                <strong>Customer</strong>
+                <span th:text="${order.customerName}"></span>
+            </p>
+
+            <p>
+                <strong>Email</strong>
+                <span th:text="${order.email}"></span>
+            </p>
+
+            <p>
+                <strong>Phone</strong>
+                <span th:text="${order.phone}"></span>
+            </p>
+
+            <p>
+                <strong>Delivery Address</strong>
+                <span th:text="${order.address}"></span>,
+                <span th:text="${order.city}"></span>,
+                <span th:text="${order.state}"></span> -
+                <span th:text="${order.pincode}"></span>
+            </p>
+
+            <p>
+                <strong>Total Amount</strong>
+                ₹<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}"></span>
+            </p>
+
+            <p>
+                <strong>Payment Method</strong>
+                <span th:text="${order.paymentMethod}"></span>
+            </p>
+
+            <p>
+                <strong>Order Date</strong>
+                <span th:text="${order.orderDate}"></span>
+            </p>
+
+            <p>
+                <strong>Order Status</strong>
+                <span class="status"
+                      th:classappend="${order.status == 'CANCELLED'} ? ' cancelled' : ''"
+                      th:text="${order.status}">
+                </span>
+            </p>
+
+        </div>
+
+        <!-- Cancel Order -->
+
+        <form th:if="${order.status == 'PLACED'}"
+              action="/customer/orders/cancel"
+              method="post"
+              onsubmit="return confirm('Are you sure you want to cancel this order?')">
+
+            <input type="hidden"
+                   name="orderId"
+                   th:value="${order.id}">
+
+            <button type="submit" class="cancel-btn">
+                ✕ CANCEL ORDER
+            </button>
+
+        </form>
+
+    </div>
+
+    <a href="/customer/account" class="back-link">
+        ← Back to My Account
+    </a>
+
+</div>
+
+<footer>
+    <p>© 2026 ROYAL JEWELLERY. ALL RIGHTS RESERVED.</p>
+    <p>LUXURY • ELEGANCE • TRUST</p>
+</footer>
+
+</body>
+</html>

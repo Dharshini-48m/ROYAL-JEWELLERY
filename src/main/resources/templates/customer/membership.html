@@ -1,0 +1,808 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Royal Jewellery | Membership</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111;
+    color: #f5f2eb;
+    font-family: 'Poppins', sans-serif;
+}
+
+.navbar {
+    background: #080808;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #806522;
+}
+
+.logo {
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+.navbar a {
+    color: #eee;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #d4af37;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px 50px;
+    background: linear-gradient(135deg, #17130b, #080808, #29200c);
+}
+
+.hero small {
+    color: #d4af37;
+    letter-spacing: 5px;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 42px;
+    color: #d4af37;
+    margin: 20px 0;
+}
+
+.hero p {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.dashboard {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.member-card {
+    background: linear-gradient(135deg, #30250d, #171717, #51401b);
+    border: 1px solid #d4af37;
+    border-radius: 18px;
+    padding: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    box-shadow: 0 10px 35px #000;
+}
+
+.member-card h2 {
+    font-family: 'Cinzel', serif;
+    color: #f3d477;
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.member-card p {
+    color: #ddd;
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+.member-label {
+    color: #d4af37;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.points {
+    text-align: center;
+}
+
+.points h1 {
+    color: #f3d477;
+    font-size: 40px;
+}
+
+.points span {
+    color: #ddd;
+    font-size: 12px;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 28px;
+    margin: 65px 0 35px;
+}
+
+/* ROYAL REWARDS */
+
+.reward-boxes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.reward-box {
+    background: #1c1c1c;
+    border: 1px solid #55451e;
+    padding: 30px 22px;
+    text-align: center;
+    border-radius: 15px;
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.reward-box:hover {
+    transform: translateY(-8px);
+    border-color: #d4af37;
+    box-shadow: 0 8px 25px #000;
+    background: #292313;
+}
+
+.reward-box .symbol {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.reward-box h3 {
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 15px;
+}
+
+.reward-box p {
+    color: #bbb;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.reward-box button {
+    margin-top: 18px;
+    padding: 10px 20px;
+    background: transparent;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.reward-box button:hover {
+    background: #d4af37;
+    color: #111;
+}
+
+/* REWARD DETAILS */
+
+.reward-details {
+    display: none;
+    background: linear-gradient(135deg, #30250d, #171717);
+    border: 1px solid #d4af37;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 30px;
+    text-align: center;
+    animation: showResult 0.5s ease;
+}
+
+.reward-details h2 {
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 18px;
+}
+
+.reward-details p {
+    color: #eee;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.reward-details button {
+    margin-top: 20px;
+    padding: 11px 25px;
+    background: #d4af37;
+    color: #111;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* MEMBERSHIP PLANS */
+
+.plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.plan {
+    background: #1c1c1c;
+    border-radius: 15px;
+    border: 1px solid #55451e;
+    padding: 30px 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.plan:hover {
+    transform: translateY(-8px);
+    border-color: #d4af37;
+}
+
+.plan .symbol {
+    font-size: 38px;
+}
+
+.plan h3 {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 22px;
+    margin: 15px 0;
+}
+
+.plan .percentage {
+    font-size: 32px;
+    color: #f3d477;
+    margin: 15px 0;
+}
+
+.plan p {
+    color: #bbb;
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+.plan button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #d4af37;
+    color: #111;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.plan button:hover {
+    background: #fff0b0;
+    transform: scale(1.05);
+}
+
+.plan.selected {
+    border: 2px solid #d4af37;
+    box-shadow: 0 0 20px #806522;
+}
+
+.progress-section {
+    background: #1b1b1b;
+    padding: 30px;
+    margin-top: 45px;
+    border-radius: 12px;
+    border: 1px solid #55451e;
+}
+
+.progress-section h3 {
+    color: #d4af37;
+    margin-bottom: 18px;
+    font-family: 'Cinzel', serif;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #444;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(90deg, #9d7820, #f5d76e);
+    border-radius: 20px;
+}
+
+.progress-section p {
+    color: #bbb;
+    font-size: 13px;
+}
+
+/* SELECTION DETAILS */
+
+.selection-result {
+    display: none;
+    background: linear-gradient(135deg, #30250d, #171717);
+    border: 1px solid #d4af37;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 35px;
+    text-align: center;
+    animation: showResult 0.5s ease;
+}
+
+@keyframes showResult {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.selection-result h2 {
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 15px;
+}
+
+.selection-result p {
+    color: #ddd;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.selection-result button {
+    margin-top: 20px;
+    padding: 11px 25px;
+    border: 1px solid #d4af37;
+    background: transparent;
+    color: #d4af37;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+footer {
+    background: #080808;
+    border-top: 1px solid #806522;
+    padding: 45px 20px;
+    text-align: center;
+    margin-top: 80px;
+}
+
+footer h2 {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #999;
+    font-size: 12px;
+    line-height: 2;
+}
+
+footer .copy {
+    margin-top: 25px;
+    color: #d4af37;
+}
+
+@media(max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .navbar a {
+        margin: 8px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .reward-boxes,
+    .plans {
+        grid-template-columns: 1fr;
+    }
+
+    .member-card {
+        text-align: center;
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">✦ ROYAL JEWELLERY ✦</div>
+
+    <div>
+        <a th:href="@{/}">HOME</a>
+        <a th:href="@{/products/list}">COLLECTION</a>
+        <a th:href="@{/customer/cart}">CART</a>
+        <a th:href="@{/customer/membership}">MEMBERSHIP</a>
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <small>✧ EXCLUSIVE PRIVILEGES ✧</small>
+
+    <h1>ROYAL MEMBERSHIP</h1>
+
+    <p>Experience Luxury. Earn Rewards. Celebrate Every Moment.</p>
+
+</section>
+
+<!-- CUSTOMER DASHBOARD -->
+
+<section class="dashboard">
+
+    <div class="member-card">
+
+        <div>
+
+            <div class="member-label">✦ ROYAL GOLD MEMBER ✦</div>
+
+            <h2>Welcome, Dharshini!</h2>
+
+            <p>Member ID : RJ2026001</p>
+
+            <p>Membership Status : Active</p>
+
+            <p>Member Since : December 2026</p>
+
+        </div>
+
+        <div class="points">
+
+            <h1>2,500</h1>
+
+            <span>AVAILABLE REWARD POINTS</span>
+
+        </div>
+
+    </div>
+
+    <!-- YOUR ROYAL REWARDS -->
+
+    <h2 class="section-title">YOUR ROYAL REWARDS</h2>
+
+    <div class="reward-boxes">
+
+        <div class="reward-box" onclick="showReward('points')">
+
+            <div class="symbol">💎</div>
+
+            <h3>Reward Points</h3>
+
+            <p>Earn exclusive reward points on every eligible jewellery purchase.</p>
+
+            <button type="button">Explore Rewards</button>
+
+        </div>
+
+        <div class="reward-box" onclick="showReward('gifts')">
+
+            <div class="symbol">🎁</div>
+
+            <h3>Special Gifts</h3>
+
+            <p>Enjoy birthday surprises and exclusive festive gifts.</p>
+
+            <button type="button">Explore Gifts</button>
+
+        </div>
+
+        <div class="reward-box" onclick="showReward('vip')">
+
+            <div class="symbol">👑</div>
+
+            <h3>VIP Privileges</h3>
+
+            <p>Get priority assistance and access to exclusive collections.</p>
+
+            <button type="button">Explore Privileges</button>
+
+        </div>
+
+    </div>
+
+    <!-- REWARD DETAILS -->
+
+    <div class="reward-details" id="rewardDetails">
+
+        <h2 id="rewardTitle"></h2>
+
+        <p id="rewardDescription"></p>
+
+        <button type="button" onclick="closeReward()">Close</button>
+
+    </div>
+
+    <!-- MEMBERSHIP PLANS -->
+
+    <h2 class="section-title">CHOOSE YOUR ROYAL STATUS</h2>
+
+    <div class="plans">
+
+        <div class="plan" id="bronzeCard">
+
+            <div class="symbol">🥉</div>
+
+            <h3>BRONZE</h3>
+
+            <div class="percentage">2%</div>
+
+            <p>
+                Reward Points<br>
+                Birthday Offers<br>
+                Exclusive Updates
+            </p>
+
+            <button type="button" onclick="selectPlan('Bronze')">
+                Choose Bronze
+            </button>
+
+        </div>
+
+        <div class="plan" id="goldCard">
+
+            <div class="symbol">🥇</div>
+
+            <h3>GOLD</h3>
+
+            <div class="percentage">5%</div>
+
+            <p>
+                Reward Points<br>
+                Special Discounts<br>
+                Free Gift Wrapping<br>
+                Priority Support
+            </p>
+
+            <button type="button" onclick="selectPlan('Gold')">
+                Choose Gold
+            </button>
+
+        </div>
+
+        <div class="plan" id="diamondCard">
+
+            <div class="symbol">💎</div>
+
+            <h3>DIAMOND</h3>
+
+            <div class="percentage">10%</div>
+
+            <p>
+                Reward Points<br>
+                VIP Exclusive Offers<br>
+                Premium Gift Packaging<br>
+                Special Invitations
+            </p>
+
+            <button type="button" onclick="selectPlan('Diamond')">
+                Choose Diamond
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- SELECTION RESULT -->
+
+    <div class="selection-result" id="selectionResult">
+
+        <h2>✦ CONGRATULATIONS ✦</h2>
+
+        <p id="selectedPlan"></p>
+
+        <button type="button" onclick="closeResult()">
+            Close
+        </button>
+
+    </div>
+
+    <!-- PROGRESS -->
+
+    <h2 class="section-title">YOUR MEMBERSHIP PROGRESS</h2>
+
+    <div class="progress-section">
+
+        <h3>GOLD → DIAMOND</h3>
+
+        <p>Current Progress : 65%</p>
+
+        <div class="progress-bar">
+
+            <div class="progress-fill"></div>
+
+        </div>
+
+        <p>Keep shopping to unlock Diamond Membership privileges!</p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>✦ ROYAL JEWELLERY ✦</h2>
+
+    <p>
+        LUXURY • ELEGANCE • TRUST
+        <br>
+        Experience the beauty of timeless jewellery.
+        <br>
+        Crafted with love. Designed for royalty.
+    </p>
+
+    <p class="copy">
+        © 2026 Royal Jewellery. All Rights Reserved.
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* ROYAL REWARDS FUNCTION */
+
+function showReward(type) {
+
+    let title = document.getElementById("rewardTitle");
+    let description = document.getElementById("rewardDescription");
+    let details = document.getElementById("rewardDetails");
+
+    if (type === "points") {
+
+        title.innerHTML = "💎 ROYAL REWARD POINTS";
+
+        description.innerHTML =
+            "Earn exclusive reward points on every eligible jewellery purchase." +
+            "<br><br>" +
+            "Collect points whenever you shop with Royal Jewellery." +
+            "<br><br>" +
+            "Redeem your accumulated points for exciting rewards and special offers.";
+
+    }
+
+    else if (type === "gifts") {
+
+        title.innerHTML = "🎁 SPECIAL GIFTS";
+
+        description.innerHTML =
+            "Celebrate your special moments with Royal Jewellery." +
+            "<br><br>" +
+            "Enjoy birthday surprises and exclusive festive gifts." +
+            "<br><br>" +
+            "Make every celebration memorable with our special gift privileges.";
+
+    }
+
+    else if (type === "vip") {
+
+        title.innerHTML = "👑 VIP PRIVILEGES";
+
+        description.innerHTML =
+            "Experience a premium shopping journey with Royal Jewellery." +
+            "<br><br>" +
+            "Get priority customer assistance and access to exclusive collections." +
+            "<br><br>" +
+            "Enjoy special invitations, premium services and a royal shopping experience.";
+
+    }
+
+    details.style.display = "block";
+
+    details.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+/* CLOSE REWARD DETAILS */
+
+function closeReward() {
+
+    document.getElementById("rewardDetails").style.display = "none";
+
+}
+
+/* MEMBERSHIP PLAN FUNCTION */
+
+function selectPlan(plan) {
+
+    let benefits = {
+
+        Bronze: {
+            percentage: "2%",
+            details: "Reward Points, Birthday Offers, Exclusive Updates"
+        },
+
+        Gold: {
+            percentage: "5%",
+            details: "Reward Points, Special Discounts, Free Gift Wrapping, Priority Support"
+        },
+
+        Diamond: {
+            percentage: "10%",
+            details: "Reward Points, VIP Exclusive Offers, Premium Gift Packaging, Special Invitations"
+        }
+
+    };
+
+    let confirmation = confirm(
+        "ROYAL JEWELLERY MEMBERSHIP\n\n" +
+        "Selected Plan: " + plan + "\n" +
+        "Reward Rate: " + benefits[plan].percentage + "\n\n" +
+        "Do you want to continue?"
+    );
+
+    if (confirmation) {
+
+        document.querySelectorAll(".plan").forEach(function(card) {
+            card.classList.remove("selected");
+        });
+
+        document.getElementById(plan.toLowerCase() + "Card")
+            .classList.add("selected");
+
+        document.getElementById("selectedPlan").innerHTML =
+            "Your <b>" + plan + " Membership</b> has been selected!" +
+            "<br><br>Reward Rate: " + benefits[plan].percentage +
+            "<br><br>Benefits: " + benefits[plan].details +
+            "<br><br>Thank you for joining Royal Jewellery!";
+
+        document.getElementById("selectionResult").style.display = "block";
+
+        document.getElementById("selectionResult")
+            .scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+    }
+
+}
+
+/* CLOSE MEMBERSHIP RESULT */
+
+function closeResult() {
+
+    document.getElementById("selectionResult").style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>

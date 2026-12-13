@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Stock - Royal Jewellery</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #151515;
+            color: #f5f2eb;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            padding: 38px;
+            background: linear-gradient(145deg, #252219, #181714);
+            border: 1px solid #b89635;
+            border-radius: 14px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .brand {
+            text-align: center;
+            color: #d4af37;
+            font-family: 'Cinzel', serif;
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #bfae83;
+            font-size: 11px;
+            letter-spacing: 4px;
+            margin-top: 8px;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: #d4af37;
+            margin: 22px auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #f5f2eb;
+            font-family: 'Cinzel', serif;
+            font-size: 21px;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            color: #d4af37;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px 14px;
+            margin-bottom: 21px;
+            background: #151515;
+            color: #f5f2eb;
+            border: 1px solid #66572d;
+            border-radius: 6px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+        }
+
+        select option {
+            background: #201e19;
+            color: #f5f2eb;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            background: linear-gradient(135deg, #f1d77a, #b89635);
+            color: #151515;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #f5df91;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(212, 175, 55, 0.25);
+        }
+
+        .view-stock {
+            display: block;
+            text-align: center;
+            margin-top: 24px;
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .view-stock:hover {
+            color: #fff0b0;
+        }
+
+        .footer {
+            text-align: center;
+            color: #81775f;
+            font-size: 10px;
+            letter-spacing: 1px;
+            margin-top: 28px;
+        }
+
+        @media (max-width: 550px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            .brand {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="brand">✦ ROYAL JEWELLERY ✦</div>
+    <div class="subtitle">LUXURY • ELEGANCE • TRUST</div>
+
+    <div class="divider"></div>
+
+    <h2>Add New Stock</h2>
+
+    <form th:action="@{/stock/create}"
+          th:object="${stock}"
+          method="post">
+
+        <label>Item Name</label>
+        <input type="text"
+               th:field="*{itemName}"
+               placeholder="Enter item name"
+               required>
+
+        <label>Category</label>
+        <select th:field="*{category}" required>
+            <option value="">Select Category</option>
+            <option value="Gold">Gold</option>
+            <option value="Diamond">Diamond</option>
+            <option value="Silver">Silver</option>
+        </select>
+
+        <label>Quantity</label>
+        <input type="number"
+               step="0.01"
+               th:field="*{quantity}"
+               min="0"
+               placeholder="Enter quantity"
+               required>
+
+        <label>Unit</label>
+        <select th:field="*{unit}" required>
+            <option value="Gram">Gram</option>
+            <option value="Piece">Piece</option>
+        </select>
+
+        <label>Minimum Quantity Alert</label>
+        <input type="number"
+               step="0.01"
+               th:field="*{minimumQuantity}"
+               min="0"
+               placeholder="Enter minimum quantity"
+               required>
+
+        <button type="submit">SAVE STOCK</button>
+
+    </form>
+
+    <a class="view-stock" th:href="@{/stock}">
+        ← View Stock
+    </a>
+
+    <div class="footer">
+        ✧ EST. 2026 ✧ | ROYAL JEWELLERY
+    </div>
+
+</div>
+
+</body>
+</html>

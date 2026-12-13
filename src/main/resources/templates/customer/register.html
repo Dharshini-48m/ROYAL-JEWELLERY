@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Jewellery | Customer Registration</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #100d07, #46340e, #100d07);
+            padding: 20px;
+        }
+
+        .register-box {
+            width: 100%;
+            max-width: 460px;
+            background: #fffaf0;
+            padding: 38px;
+            border-radius: 18px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 10px 35px rgba(0,0,0,.4);
+        }
+
+        h1 {
+            text-align: center;
+            color: #a47b17;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #76684d;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 14px 0 7px;
+            color: #493712;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbb77e;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 14px;
+            background: #171109;
+            color: #e8c65a;
+            border: 1px solid #d4af37;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #b58a18;
+            color: #171109;
+        }
+
+        .error {
+            color: #b00020;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .login-link a {
+            color: #987014;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <h1>✦ ROYAL JEWELLERY ✦</h1>
+    <p class="subtitle">Create Your Customer Account</p>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <form th:action="@{/customer/register}" method="post">
+
+        <label>Full Name</label>
+        <input type="text" name="name"
+               placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email"
+               placeholder="Enter your email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone"
+               placeholder="Enter phone number">
+
+        <label>Password</label>
+        <input type="password" name="password"
+               placeholder="Minimum 8 characters"
+               minlength="8" required>
+
+        <label>Confirm Password</label>
+        <input type="password" name="confirmPassword"
+               placeholder="Confirm your password" required>
+
+        <button type="submit">CREATE ACCOUNT</button>
+
+    </form>
+
+    <p class="login-link">
+        Already have an account?
+        <a href="/customer/login">Login</a>
+    </p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Jewellery | Gift Booking</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #080808, #1c1810, #302513, #100e0a);
+    background-attachment: fixed;
+    color: #f5f2eb;
+    min-height: 100vh;
+}
+
+header {
+    background: #080808;
+    color: #d4af37;
+    text-align: center;
+    padding: 25px;
+    border-bottom: 2px solid #d4af37;
+}
+
+header h1 {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 4px;
+    font-size: 28px;
+}
+
+header p {
+    color: #eee;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 8px;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 15px 25px;
+}
+
+.hero h2 {
+    font-family: 'Cinzel', serif;
+    color: #e0bd62;
+    font-size: 30px;
+}
+
+.hero p {
+    margin-top: 10px;
+    color: #eee0bd;
+}
+
+.container {
+    max-width: 750px;
+    margin: 20px auto 50px;
+    background: linear-gradient(145deg, #201c12, #11100c);
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid #d4af37;
+    box-shadow: 0 10px 35px rgba(212,175,55,0.2);
+}
+
+.container h3 {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #d4af37;
+    padding-bottom: 12px;
+}
+
+.success-message {
+    background: #18351f;
+    color: #b9edbd;
+    border: 1px solid #81c784;
+    padding: 15px;
+    margin-bottom: 22px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    color: #e0bd62;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    background: #29251c;
+    color: #fff;
+    border: 1px solid #806b35;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #b8b1a2;
+}
+
+select option {
+    background: #201c12;
+    color: #fff;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 8px rgba(212,175,55,0.3);
+}
+
+input[type="date"] {
+    color-scheme: dark;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox input {
+    width: auto;
+    accent-color: #d4af37;
+}
+
+.checkbox label {
+    margin: 0;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #d4af37;
+    color: #151515;
+    border: 1px solid #d4af37;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: transparent;
+    color: #d4af37;
+}
+
+footer {
+    background: #080808;
+    color: #d4af37;
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+    border-top: 2px solid #d4af37;
+}
+
+footer p {
+    margin-top: 6px;
+    color: #eee0bd;
+}
+
+@media(max-width:600px) {
+    .container {
+        margin: 15px;
+        padding: 22px;
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .hero h2 {
+        font-size: 23px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>✦ ROYAL JEWELLERY ✦</h1>
+    <p>LUXURY • ELEGANCE • TRUST</p>
+</header>
+
+<section class="hero">
+    <h2>🎁 Gift Booking</h2>
+    <p>Make Every Moment Special With A Royal Gift</p>
+</section>
+
+<div class="container">
+
+    <h3>Gift Booking Details</h3>
+
+    <div th:if="${successMessage}"
+         th:text="${successMessage}"
+         class="success-message">
+    </div>
+
+    <form th:action="@{/customer/gift-booking}" method="post">
+
+        <div class="form-group">
+            <label>Recipient Name</label>
+            <input type="text" name="recipientName"
+                   placeholder="Enter recipient name" required>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Recipient Mobile Number</label>
+                <input type="tel" name="mobile"
+                       placeholder="Enter mobile number"
+                       pattern="[0-9]{10}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Gift Occasion</label>
+                <select name="occasion" required>
+                    <option value="">Select Occasion</option>
+                    <option>Birthday</option>
+                    <option>Wedding</option>
+                    <option>Anniversary</option>
+                    <option>Engagement</option>
+                    <option>Festival</option>
+                    <option>Other</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Select Jewellery</label>
+            <select name="jewellery" required>
+                <option value="">Choose Jewellery</option>
+                <option>Gold Necklace</option>
+                <option>Gold Ring</option>
+                <option>Diamond Earrings</option>
+                <option>Gold Bracelet</option>
+                <option>Silver Jewellery</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Delivery Address</label>
+            <textarea name="address"
+                      placeholder="Enter complete delivery address"
+                      required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Delivery Date</label>
+            <input type="date" name="deliveryDate" required>
+        </div>
+
+        <div class="form-group checkbox">
+            <input type="checkbox" name="giftWrapping"
+                   value="Yes" id="wrapping">
+            <label for="wrapping">Add Luxury Gift Wrapping 🎁</label>
+        </div>
+
+        <div class="form-group">
+            <label>Personalised Gift Message</label>
+            <textarea name="giftMessage"
+                      placeholder="Write your special message..."></textarea>
+        </div>
+
+        <button type="submit">✦ Book Your Gift ✦</button>
+
+    </form>
+</div>
+
+<footer>
+    ✦ ROYAL JEWELLERY ✦
+    <p>Making Every Celebration More Precious</p>
+    <p>© 2026 Royal Jewellery. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
